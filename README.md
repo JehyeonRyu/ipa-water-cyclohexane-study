@@ -1,3 +1,5 @@
+> **이 레포는 보관(archive)됐다.** 최신 내용은 [separation-process-review/project-ipa-water-cyclohexane](https://github.com/JehyeonRyu/separation-process-review/tree/main/project-ipa-water-cyclohexane)에 있다.
+
 # IPA–Water–Cyclohexane 불균일 공비증류 | 발표자용 학습노트
 
 분리공정 팀 프로젝트 · 11조 · 최종 PPT v4 (1~12페이지) 기준
