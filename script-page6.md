@@ -1,27 +1,27 @@
-# 6페이지 발표 대본 — DWSIM 공정 설계
+# Slide 6 Script — DWSIM Process Design
 
-PPT v4 6페이지 기준. 수치는 [학습노트](README.md) 6장과 같다.
+Based on slide 6 of deck v4. The numbers match section 6 of the [study notes](README.md).
 
-## ① 제품 유량 B₁ = 40 kmol/h
+## ① Product flow B₁ = 40 kmol/h
 
-신선 원료에 들어 있는 IPA는 약 50.28 kmol/h입니다. IPA를 전부 회수하는 것이 이상적이지만, 제품을 많이 뽑을수록 불순물도 같이 섞여 순도가 떨어질 수 있습니다. 그래서 제품 순도 99 wt% 이상을 우선 목표로 두고, 원료 IPA의 약 80% 수준인 40 kmol/h를 기준 생산량으로 정했습니다. 이 조건에서 계산한 순도는 99.19 wt%였습니다.
+The fresh feed contains about 50.28 kmol/h of IPA. Ideally we would recover all of it, but the more product we draw, the more impurities come with it and the lower the purity can become. So we made a product purity of at least 99 wt% our first goal and set the reference production rate at 40 kmol/h, about 80% of the IPA in the feed. The purity calculated at this condition was 99.19 wt%.
 
-> 정확한 회수율 78.87%는 7페이지에서 말한다. (B₁ 40 중 IPA는 39.66 kmol/h)
+> Give the exact recovery of 78.87% on slide 7. (Of the 40 in B₁, 39.66 kmol/h is IPA.)
 
-## ② 디캔터 40°C와 T-101 상단 유기상
+## ② 40°C decanter and the organic phase at the top of T-101
 
-탑정에서 나오는 약 64°C의 공비증기를 충분히 응축하면서 냉각 부담은 과도하지 않도록 40°C를 디캔터 운전온도로 정했습니다. 이 온도에서 NRTL 기반 액액평형을 계산하자 두 액상이 뚜렷하게 나뉘었고, Cyclohexane이 풍부한 유기상을 공비증류탑 상단으로 되돌려 보낼 수 있음을 확인했습니다. 공비증류탑에는 환류비를 따로 지정하지 않았고, 상단으로 돌아오는 유기상 약 138 kmol/h는 저희가 정한 값이 아니라 40°C 액액평형 계산으로 결정된 양입니다.
+We set the decanter operating temperature at 40°C so that the azeotropic vapor leaving the top at about 64°C is fully condensed without an excessive cooling load. When we calculated the NRTL-based liquid–liquid equilibrium at this temperature, the mixture split clearly into two liquid phases, and we confirmed that the cyclohexane-rich organic phase can be returned to the top of the azeotropic column. We did not specify a separate reflux ratio for the azeotropic column. The roughly 138 kmol/h of organic phase returning to the top is not a value we chose; it is determined by the 40°C liquid–liquid equilibrium calculation.
 
-> OR 재순환 유량과 내부 환류비는 같은 지표가 아니다. "OR이 환류비"라고 말하지 않는다.
+> The OR recycle flow and the internal reflux ratio are not the same measure. Do not say "OR is the reflux ratio".
 
-## ③ 이론단수 8단
+## ③ 8 theoretical stages
 
-우리 계는 불균일 공비와 액액평형이 함께 나타나는 3성분 비이상 혼합물이라, 일반적인 2성분 McCabe–Thiele 작도법을 그대로 쓰기 어렵습니다. 그래서 기존 문헌과 공개된 공정 사례를 참고해 예비 모델을 만들었습니다. 그다음 8단을 기준으로 NRTL 기반 단별 평형 계산을 해서 분리 성능을 확인했고, 이 단수에서 목표 순도를 만족했습니다.
+Our system is a nonideal ternary mixture with both a heterogeneous azeotrope and liquid–liquid equilibrium, so the usual McCabe–Thiele construction for binary mixtures is hard to apply as it is. We therefore built a preliminary model by referring to existing literature and published process examples. We then ran NRTL-based stage-by-stage equilibrium calculations with 8 stages as the reference to check the separation performance, and the target purity was met with this number of stages.
 
-> "왜 8단?" → 최적화는 하지 않았고, 예비 설계에서 채택한 기준 단수에서 목표를 만족하는지 확인했다.
+> "Why 8 stages?" → We did not optimize. We checked whether the target is met at the reference number of stages adopted in the preliminary design.
 
-## ④ 회수탑 환류비 2.0
+## ④ Recovery-column reflux ratio of 2.0
 
-환류비를 높이면 일반적으로 분리 성능은 좋아지지만 에너지 소비도 늘어납니다. 그래서 회수탑은 분리 성능과 에너지 부담을 함께 고려해 환류비 2.0을 기준 운전조건으로 정했습니다. 최적값은 아니며, 이 조건에서 수상에 남은 IPA를 농축해 다시 재순환할 수 있음을 확인했습니다.
+A higher reflux ratio generally improves separation but also increases energy use. For the recovery column we considered both separation performance and energy load and set a reflux ratio of 2.0 as the reference operating condition. It is not an optimal value, but we confirmed that at this condition the IPA left in the aqueous phase can be concentrated and recycled.
 
-> 10페이지 참고문헌에 환류비 2.0의 출처 논문이 없으므로 "문헌 기반"이라고 말하지 않는다. 출처 논문이 확인되면 참고문헌에 추가하고 표현을 바꾼다.
+> The references on slide 10 do not include a source paper for the reflux ratio of 2.0, so do not say it is "based on the literature". If a source paper is found, add it to the references and change the wording.

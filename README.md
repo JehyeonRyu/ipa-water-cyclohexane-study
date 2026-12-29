@@ -1,159 +1,159 @@
-> **이 레포는 보관(archive)됐다.** 최신 내용은 [separation-process-review/project-ipa-water-cyclohexane](https://github.com/JehyeonRyu/separation-process-review/tree/main/project-ipa-water-cyclohexane)에 있다.
+> **This repository has been archived.** The latest version (in Korean) is at [separation-process-review/project-ipa-water-cyclohexane](https://github.com/JehyeonRyu/separation-process-review/tree/main/project-ipa-water-cyclohexane).
 
-# IPA–Water–Cyclohexane 불균일 공비증류 | 발표자용 학습노트
+# IPA–Water–Cyclohexane Heterogeneous Azeotropic Distillation | Presenter's Study Notes
 
-분리공정 팀 프로젝트 · 11조 · 최종 PPT v4 (1~12페이지) 기준
+Separation Processes team project · Team 11 · Based on the final slide deck v4 (slides 1–12)
 
-이 문서는 발표 대본을 외우려고 만든 자료가 아니다. 발표자가 각 슬라이드의 물리적 의미를 이해하고 교수님 질문에 직접 답할 수 있게 정리한 학습노트이다. **3페이지(기액평형), 5페이지(삼각조성도), 6페이지(공정설계), 7페이지(순도·회수율)** 를 가장 집중해서 공부하자. 수식은 이해에 필요한 곳에만 넣었다(발표 화면에는 수식을 넣지 않는다).
+These notes are not a script to memorize. They are written so that the presenter understands the physical meaning of each slide and can answer the professor's questions directly. Spend the most time on **slide 3 (vapor–liquid equilibrium), slide 5 (ternary diagram), slide 6 (process design), and slide 7 (purity and recovery)**. Equations appear only where they help understanding (the slides themselves contain no equations).
 
-> **최종 기준**: 40°C 디캔터, 두 재순환을 연결한 정상상태 공정, B1 40 kmol/h, IPA 순도 99.19 wt%, 회수율 78.87%.
-> 이전 60°C 개방형 공정과 44.1 kmol/h 제품 조건은 최종 발표 결과와 섞지 않는다.
+> **Final basis**: decanter at 40°C, steady-state process with both recycles closed, B1 = 40 kmol/h, IPA purity 99.19 wt%, recovery 78.87%.
+> Do not mix in the earlier 60°C open-loop process or the 44.1 kmol/h product case with the final results.
 
-관련 파일: [6페이지 발표 대본](script-page6.md)
+Related file: [Slide 6 script](script-page6.md)
 
-## 목차
+## Contents
 
-- [1페이지 | 연구 주제](#1페이지--연구-주제-불균일-공비증류를-이용한-ipa-회수)
-- [2페이지 | 연구 목적 및 배경](#2페이지--연구-목적-및-배경-왜-ipa를-회수해야-하는가)
-- [3페이지 | IPA–Water 공비점](#3페이지--ipawater는-왜-일반-증류로-분리하기-어려운가)
-- [4페이지 | 공비점을 넘는 방법](#4페이지--공비점을-넘는-방법-왜-불균일-공비증류를-선택했는가)
-- [5페이지 | 불균일 공비와 삼각조성도](#5페이지--불균일-공비증류의-원리와-삼각조성도)
-- [6페이지 | DWSIM 공정 설계](#6페이지--dwsim-공정-설계-왜-장치들을-이렇게-연결했는가)
-- [7페이지 | 순도와 회수율](#7페이지--공정-성능-순도와-회수율은-무엇이-다른가)
-- [8페이지 | 검증](#8페이지--검증-왜-이-결과를-믿을-수-있는가)
-- [9페이지 | 한계와 개선 방향](#9페이지--연구의-한계와-개선-방향)
-- [10페이지 | 참고문헌](#10페이지--참고문헌-어떤-연구에서-무엇을-가져왔는가)
-- [11페이지 | 질의응답 대비](#11페이지--교수님-질의응답-종합-대비)
-- [12페이지 | 결론](#12페이지--최종-결론-및-발표-마무리)
-- [부록 A | 꼭 기억할 수치](#부록-a--발표-전-꼭-기억해야-하는-수치)
-- [부록 B | 피해야 할 표현](#부록-b--발표에서-피해야-하는-표현)
+- [Slide 1 | Topic](#slide-1--topic-ipa-recovery-by-heterogeneous-azeotropic-distillation)
+- [Slide 2 | Purpose and background](#slide-2--purpose-and-background-why-recover-ipa)
+- [Slide 3 | The IPA–Water azeotrope](#slide-3--why-is-ipawater-hard-to-separate-by-ordinary-distillation)
+- [Slide 4 | Ways past the azeotrope](#slide-4--ways-past-the-azeotrope-why-heterogeneous-azeotropic-distillation)
+- [Slide 5 | Heterogeneous azeotrope and ternary diagram](#slide-5--principle-of-heterogeneous-azeotropic-distillation-and-the-ternary-diagram)
+- [Slide 6 | DWSIM process design](#slide-6--dwsim-process-design-why-are-the-units-connected-this-way)
+- [Slide 7 | Purity and recovery](#slide-7--process-performance-how-do-purity-and-recovery-differ)
+- [Slide 8 | Validation](#slide-8--validation-why-can-we-trust-these-results)
+- [Slide 9 | Limitations and improvements](#slide-9--limitations-and-directions-for-improvement)
+- [Slide 10 | References](#slide-10--references-what-did-we-take-from-which-study)
+- [Slide 11 | Q&A preparation](#slide-11--preparing-for-the-professors-questions)
+- [Slide 12 | Conclusion](#slide-12--final-conclusion-and-closing)
+- [Appendix A | Numbers to remember](#appendix-a--numbers-to-remember-before-the-presentation)
+- [Appendix B | Wording to avoid](#appendix-b--wording-to-avoid-in-the-presentation)
 
 ---
 
-## 1페이지 | 연구 주제: 불균일 공비증류를 이용한 IPA 회수
+## Slide 1 | Topic: IPA Recovery by Heterogeneous Azeotropic Distillation
 
-### 1.1. 우리가 진행한 연구는 무엇인가?
+### 1.1. What did we actually study?
 
-이번 프로젝트는 DWSIM에서 증류탑을 만들어 보는 데서 끝나지 않는다. IPA와 물을 분리하기 어려운 근본 이유를 열역학적으로 분석하고, Cyclohexane이라는 제3성분을 넣었을 때 상평형이 어떻게 달라지는지 직접 계산했다. 그다음 그 원리를 이용하는 연속 회수공정을 구성했다.
+This project goes beyond building a distillation column in DWSIM. We analyzed thermodynamically why IPA and water are fundamentally hard to separate, and calculated for ourselves how the phase equilibrium changes when a third component, cyclohexane, is added. We then built a continuous recovery process that uses that principle.
 
-연구의 출발점은 이 질문이다.
+The study starts from this question.
 
-> “IPA는 물보다 끓는점이 낮은데, 왜 물이 섞인 IPA를 계속 증류해도 원하는 순도까지 높이기 어려울까?”
+> "IPA boils at a lower temperature than water, so why is it hard to reach the purity we want by repeatedly distilling IPA that contains water?"
 
-### 1.2. 연구의 전체 흐름
+### 1.2. Overall flow of the study
 
-| 순서 | 우리가 던진 질문 | 수행한 작업 |
+| Step | Question we asked | What we did |
 |---|---|---|
-| 1. 이성분 VLE | 왜 일반 증류가 어려운가? | IPA–Water의 x-y, T-x-y 선도 계산 |
-| 2. 3성분 VLLE | Cyclohexane을 넣으면 무엇이 달라지는가? | 새로운 공비점, 두 액상 공존영역, 잔류곡선 분석 |
-| 3. 40°C LLE | 응축액은 어떤 비율로 분리되는가? | Python으로 액액평형 및 Lever Rule 계산 |
-| 4. DWSIM | 이 원리를 실제 공정에 어떻게 적용하는가? | 증류탑 2개, 디캔터, 재순환 2개 구성 |
-| 5. 성능 평가 | 얼마나 깨끗하게, 얼마나 많이 회수했는가? | 순도, 회수율, 물질수지, 열부하 평가 |
+| 1. Binary VLE | Why is ordinary distillation difficult? | Calculated the x-y and T-x-y diagrams for IPA–Water |
+| 2. Ternary VLLE | What changes when cyclohexane is added? | Analyzed the new azeotrope, the two-liquid region, and the residue curves |
+| 3. 40°C LLE | In what ratio does the condensate split? | Calculated the liquid–liquid equilibrium and lever rule in Python |
+| 4. DWSIM | How is this principle applied to an actual process? | Built 2 distillation columns, 1 decanter, and 2 recycles |
+| 5. Performance | How clean is the product, and how much was recovered? | Evaluated purity, recovery, material balance, and heat duty |
 
-열역학 분석과 공정 시뮬레이션은 역할이 다르다. 상평형 계산은 분리 원리를 설명하고, DWSIM은 정해진 운전조건에서 공정이 어떤 결과를 내는지 계산한다. 40°C Python LLE는 DWSIM에서 얻은 전체 응축액 조성을 입력으로 별도 계산한 교차 검증이다.
+The thermodynamic analysis and the process simulation play different roles. The phase-equilibrium calculations explain the separation principle, while DWSIM calculates what the process delivers at the specified operating conditions. The 40°C Python LLE is a cross-check, calculated separately using the overall condensate composition from DWSIM as its input.
 
-> **발표 연결 멘트**: 저희는 IPA와 물의 공비 문제를 해결하기 위해 Cyclohexane을 이용한 불균일 공비증류를 검토했습니다. 먼저 상평형을 직접 계산하고, 이를 바탕으로 재순환 공정을 구성해 IPA의 순도와 회수율을 평가했습니다.
+> **Transition line**: To get around the azeotrope between IPA and water, we studied heterogeneous azeotropic distillation using cyclohexane. We first calculated the phase equilibrium ourselves, then built a process with recycles on that basis and evaluated the purity and recovery of IPA.
 
 ---
 
-## 2페이지 | 연구 목적 및 배경: 왜 IPA를 회수해야 하는가?
+## Slide 2 | Purpose and Background: Why Recover IPA?
 
-### 2.1. IPA가 세정제와 용매로 쓰이는 이유
+### 2.1. Why IPA is used as a cleaning agent and solvent
 
-IPA(Isopropyl Alcohol)의 구조는 (CH₃)₂CHOH이다. 한 분자 안에 물과 친한 극성 OH기와 유기물과 친한 탄화수소 부분이 함께 있다.
+The structure of IPA (isopropyl alcohol) is (CH₃)₂CHOH. A single molecule contains both a polar OH group, which likes water, and a hydrocarbon part, which likes organic matter.
 
-- OH기는 물과 수소결합을 만든다.
-- 탄화수소 부분은 비극성 유기물과 상호작용한다.
-- 그래서 IPA는 물과 잘 섞이면서 여러 유기물에도 친화성을 보이고, 휘발성이 있어 세정 후 제거하기도 편하다.
+- The OH group forms hydrogen bonds with water.
+- The hydrocarbon part interacts with nonpolar organic matter.
+- As a result, IPA mixes well with water, has an affinity for many organic compounds, and is volatile enough to be removed easily after cleaning.
 
-반도체·디스플레이 세정과 여러 화학 공정에서 IPA를 쓰는 이유이다. 하지만 사용 중 물이 섞이면 고순도 원료와 조성이 달라지므로, 다시 쓰려면 물과 불순물을 제거해야 한다.
+This is why IPA is used in semiconductor and display cleaning and in many chemical processes. Once water gets mixed in during use, however, the composition no longer matches the high-purity feedstock, so the water and impurities must be removed before the IPA can be reused.
 
-폐 IPA 회수의 목적은 원료 사용량과 폐기물 부담을 줄이는 데 있다. 다만 이번 연구에서는 실제 비용 절감액이나 환경 영향을 정량적으로 평가하지 않았다.
+The purpose of recovering waste IPA is to reduce raw-material use and the waste burden. This study did not quantify actual cost savings or environmental impact.
 
-### 2.2. 순수성분 끓는점만 보면 쉽게 분리될 것 같은데?
+### 2.2. Judging by pure-component boiling points alone, shouldn't it be easy?
 
-| 물질 | 1 atm 정상 비점(대략) |
+| Substance | Normal boiling point at 1 atm (approx.) |
 |---|---|
 | IPA | 82.4°C |
 | Water | 100°C |
 
-처음에는 IPA를 먼저 증발시키고 물만 남기면 될 것처럼 보인다. 하지만 혼합물에서는 순수성분 끓는점뿐 아니라 액상 조성과 분자 간 상호작용이 기액평형에 영향을 준다.
+At first it looks as if we could simply evaporate the IPA and leave the water behind. In a mixture, however, vapor–liquid equilibrium depends not only on the pure-component boiling points but also on the liquid composition and the intermolecular interactions.
 
-물과 IPA가 섞이면 이상용액과 다른 증기압 거동을 보이고, 그 결과 순수 IPA보다도 낮은 온도에서 끓는 **공비혼합물**이 생긴다. 그래서 현재 원료 조성에서는 일반 증류만으로 목표 순도까지 농축하기 어렵다.
+When water and IPA mix, the vapor pressure deviates from ideal-solution behavior, which produces an **azeotropic mixture** that boils at an even lower temperature than pure IPA. That is why ordinary distillation alone cannot easily concentrate the current feed to the target purity.
 
-### 2.3. 왜 목표를 99 wt%로 정했는가?
+### 2.3. Why did we set the target at 99 wt%?
 
-99 wt%는 최종 제품 100 kg 중 IPA가 99 kg 이상이 되도록 팀이 정한 **성능 평가 목표**이다. 특정 산업의 인증 규격이 아니다.
+99 wt% is a **performance target** set by the team, meaning at least 99 kg of IPA in every 100 kg of final product. It is not a certified specification for any particular industry.
 
-반도체 세정용 화학물질은 주성분 순도 외에도 수분, 금속, 입자, 유기 불순물 등을 용도별로 따로 관리한다. 그래서 99 wt%를 달성해도 실제 반도체 세정제 규격을 만족한다고 주장할 수 없다.
+For semiconductor cleaning chemicals, moisture, metals, particles, and organic impurities are controlled separately for each application, in addition to the purity of the main component. Reaching 99 wt% therefore does not allow us to claim that the product meets an actual semiconductor cleaning specification.
 
-**예상 질문**
+**Likely questions**
 
-- **Q. 왜 99.9%나 99.999%가 아니라 99%인가?**
-  이번 연구는 초고순도 제품 규격을 인증하는 연구가 아니다. 불균일 공비증류로 일반 증류의 공비 한계를 넘을 수 있는지 확인하는 것이 목적이라서 99 wt%를 팀 기준 목표로 정했다.
-- **Q. IPA를 회수하면 비용이 반드시 절약되는가?**
-  원료 사용량을 줄일 가능성은 있지만 증류 에너지, 장치 비용, 용매 손실 비용도 따져야 한다. 이번 연구에서는 경제성을 직접 비교하지 않았다.
+- **Q. Why 99%, rather than 99.9% or 99.999%?**
+  This study does not aim to certify an ultra-high-purity product. Its purpose is to check whether heterogeneous azeotropic distillation can get past the azeotropic limit of ordinary distillation, so the team chose 99 wt% as its reference target.
+- **Q. Does recovering IPA always save money?**
+  It may reduce raw-material use, but distillation energy, equipment cost, and solvent losses also have to be considered. We did not directly compare the economics in this study.
 
-> **다음 장 연결**: 그런데 IPA는 물보다 끓는점이 낮은데도, 저희가 정한 원료 조건에서는 일반 증류로 고순도까지 농축하기 어렵습니다. 그 이유가 다음 그래프에 나타난 공비점입니다.
+> **Link to the next slide**: Even though IPA boils at a lower temperature than water, it is hard to concentrate it to high purity by ordinary distillation at our chosen feed conditions. The reason is the azeotrope shown in the next graph.
 
 ---
 
-## 3페이지 | IPA–Water는 왜 일반 증류로 분리하기 어려운가?
+## Slide 3 | Why Is IPA–Water Hard to Separate by Ordinary Distillation?
 
-### 3.1. 증류의 기본 원리: 액체와 증기의 조성이 다르다
+### 3.1. The basic principle of distillation: liquid and vapor have different compositions
 
-증류는 혼합물을 가열할 때 액상과 기상의 조성이 다르다는 성질을 이용한다. 예를 들어 IPA 50 mol%, 물 50 mol% 액체는 우리 NRTL 계산에서 약 80.35°C에서 끓고, 평형 증기 조성은 다음과 같다.
+Distillation relies on the fact that when a mixture is heated, the liquid and vapor have different compositions. For example, in our NRTL calculation a liquid of 50 mol% IPA and 50 mol% water boils at about 80.35°C, and the equilibrium vapor composition is as follows.
 
-| 상태 | IPA | Water |
+| State | IPA | Water |
 |---|---|---|
-| 증발 전 액체 | 50.00 mol% | 50.00 mol% |
-| 평형 증기 | 60.54 mol% | 39.46 mol% |
+| Liquid before evaporation | 50.00 mol% | 50.00 mol% |
+| Equilibrium vapor | 60.54 mol% | 39.46 mol% |
 
-증기를 모아 응축하면 원래보다 IPA가 농축된 액체를 얻는다. 이를 반복하는 것이 증류의 기본 아이디어이고, 증류탑의 여러 평형단은 올라가는 증기와 내려오는 액체를 접촉시켜 이 과정을 연속으로 수행한다.
+Collecting and condensing the vapor gives a liquid richer in IPA than the original. Repeating this is the basic idea of distillation, and the equilibrium stages of a column carry it out continuously by contacting rising vapor with descending liquid.
 
-그런데 IPA–Water는 공비점에 가까워질수록 액체와 증기의 조성 차이가 작아져서 농축 효과가 사라진다.
+For IPA–Water, however, the difference between the liquid and vapor compositions shrinks as the azeotrope is approached, and the enrichment effect disappears.
 
-### 3.2. NRTL은 무엇이고 왜 필요한가?
+### 3.2. What is NRTL and why do we need it?
 
-이상용액의 라울 법칙:
+Raoult's law for an ideal solution:
 
 $$
 y_i P = x_i P_i^{\mathrm{sat}}
 $$
 
-여기서 $x_i$는 액상 몰분율, $y_i$는 기상 몰분율, $P$는 전체 압력, $P_i^{\mathrm{sat}}$는 순수성분 포화증기압이다.
+Here $x_i$ is the liquid mole fraction, $y_i$ is the vapor mole fraction, $P$ is the total pressure, and $P_i^{\mathrm{sat}}$ is the saturation vapor pressure of the pure component.
 
-실제 IPA–Water는 이상용액이 아니므로 액상 비이상성을 반영하는 활동도계수 $\gamma_i$를 넣는다. 저압에서 기상을 이상기체로 근사하면 수정 라울 법칙을 쓸 수 있다.
+Real IPA–Water is not an ideal solution, so we include the activity coefficient $\gamma_i$, which accounts for liquid-phase nonideality. At low pressure, where the vapor can be approximated as an ideal gas, the modified Raoult's law applies.
 
 $$
 y_i P = x_i \gamma_i P_i^{\mathrm{sat}}
 $$
 
-활동도계수는 같은 온도·조성의 이상용액에 비해 해당 성분의 활동도가 얼마나 달라지는지 나타낸다.
+The activity coefficient shows how much the activity of a component differs from that in an ideal solution at the same temperature and composition.
 
-- $\gamma = 1$: 이상용액과 같은 거동
-- $\gamma > 1$: 양의 편차
-- $\gamma < 1$: 음의 편차
+- $\gamma = 1$: same behavior as an ideal solution
+- $\gamma > 1$: positive deviation
+- $\gamma < 1$: negative deviation
 
-NRTL(Non-Random Two-Liquid)은 이 활동도계수를 구하는 액상 열역학 모델이다. 전체 평균 조성과 특정 분자 주변의 **국소조성**이 다를 수 있다는 점을 이용한다. 이름에 Two-Liquid가 있지만 단일 액상 VLE에도 쓸 수 있다.
+NRTL (Non-Random Two-Liquid) is a liquid-phase thermodynamic model for calculating this activity coefficient. It uses the idea that the **local composition** around a given molecule can differ from the overall average composition. Although "Two-Liquid" is in the name, the model can also be used for VLE with a single liquid phase.
 
-열역학적으로는 부분몰 과잉 깁스에너지와 활동도계수의 관계를 이용한다.
+Thermodynamically, it uses the relationship between the partial molar excess Gibbs energy and the activity coefficient.
 
 $$
 \ln \gamma_i = \frac{\bar{G}_i^{E}}{RT} = \left[ \frac{\partial \left( n G^{E}/RT \right)}{\partial n_i} \right]_{T,\,P,\,n_{j \ne i}}
 $$
 
-Antoine 식은 순수성분 포화증기압을 구하는 식이다. NRTL과 Antoine의 역할은 다르다.
+The Antoine equation gives the saturation vapor pressure of a pure component. NRTL and Antoine have different roles.
 
-| 모델 | 계산하는 것 |
+| Model | What it calculates |
 |---|---|
-| NRTL | 혼합물의 활동도계수 γ |
-| Antoine | 순수성분의 포화증기압 |
-| 평형 방정식 | 실제 기포점 온도와 증기 조성 |
+| NRTL | Activity coefficient γ in the mixture |
+| Antoine | Saturation vapor pressure of the pure component |
+| Equilibrium equations | Actual bubble-point temperature and vapor composition |
 
-### 3.3. 공비점이 생기는 이유: 상대휘발도가 1이 된다
+### 3.3. Why the azeotrope occurs: relative volatility becomes 1
 
-상대휘발도는 두 성분의 기액 분배비(K값)의 비이다. 수정 라울 법칙을 쓰면 다음과 같다.
+Relative volatility is the ratio of the vapor–liquid distribution ratios (K-values) of two components. With the modified Raoult's law it becomes:
 
 $$
 K_i = \frac{y_i}{x_i} = \frac{\gamma_i P_i^{\mathrm{sat}}}{P},
@@ -161,390 +161,390 @@ K_i = \frac{y_i}{x_i} = \frac{\gamma_i P_i^{\mathrm{sat}}}{P},
 \alpha_{\mathrm{IPA,W}} = \frac{K_{\mathrm{IPA}}}{K_{\mathrm{W}}} = \frac{\gamma_{\mathrm{IPA}} P_{\mathrm{IPA}}^{\mathrm{sat}}}{\gamma_{\mathrm{W}} P_{\mathrm{W}}^{\mathrm{sat}}}
 $$
 
-어떤 조성에서 $\alpha = 1$이 되면 두 성분의 분배비가 같아진다. 이성분계에서는 조성 합이 1이므로 액상과 기상 조성이 같아진다. 이것이 **공비점**이다.
+If $\alpha = 1$ at some composition, the two components have equal distribution ratios. In a binary system the mole fractions sum to 1, so the liquid and vapor compositions become identical. This is the **azeotrope**.
 
-즉 공비점에서 분리가 안 되는 이유는 두 순수성분의 끓는점이 같아져서가 아니라, 그 조성에서 평형 증기와 액체의 조성이 같기 때문이다.
+In other words, separation fails at the azeotrope not because the two pure components have the same boiling point, but because the equilibrium vapor and liquid have the same composition there.
 
-### 3.4. PPT 왼쪽 x-y 그래프 읽는 법
+### 3.4. How to read the x-y graph on the left of the slide
 
-- 가로축 x: 액체 속 IPA 몰분율
-- 세로축 y: 그 액체와 평형인 증기 속 IPA 몰분율
-- 파란색 곡선: Wang NRTL로 계산한 기액평형곡선
-- 대각선 y = x: 액상과 기상이 같은 조성인 위치
-- 녹색 실험점: Li et al. (2008)의 기액평형 데이터
+- Horizontal axis x: mole fraction of IPA in the liquid
+- Vertical axis y: mole fraction of IPA in the vapor in equilibrium with that liquid
+- Blue curve: vapor–liquid equilibrium curve calculated with Wang NRTL
+- Diagonal y = x: where liquid and vapor have the same composition
+- Green experimental points: vapor–liquid equilibrium data from Li et al. (2008)
 
-| 조성 위치 | 기액평형 관계 | 증류의 의미 |
+| Composition | Vapor–liquid relationship | Meaning for distillation |
 |---|---|---|
-| 공비점 왼쪽 | y > x | 증기에 IPA가 더 많아 탑정 방향으로 농축 |
-| 공비점 | y = x | 증발·응축으로 조성 변화 없음 |
-| 공비점 오른쪽 | y < x | 증기보다 잔류액에 IPA가 더 풍부해질 수 있음 |
+| Left of the azeotrope | y > x | The vapor is richer in IPA, so IPA concentrates toward the top |
+| At the azeotrope | y = x | No composition change through evaporation or condensation |
+| Right of the azeotrope | y < x | The remaining liquid can become richer in IPA than the vapor |
 
-우리 원료의 IPA 몰분율은 **0.61032**, 상압 공비점은 약 **0.69109**이므로 원료는 공비점 왼쪽에 있다. 일반 이성분 증류로 IPA가 탑정 쪽에 농축되더라도 공비점이 한계가 된다.
+The IPA mole fraction of our feed is **0.61032** and the azeotrope at atmospheric pressure is at about **0.69109**, so the feed lies to the left of the azeotrope. Even though ordinary binary distillation concentrates IPA toward the top, the azeotrope is the limit.
 
-> **주의**: IPA 69.1 mol% 이상의 혼합물이 존재할 수 없다는 뜻이 아니다. 공비점 아래에서 시작해 같은 압력의 일반 이성분 증류만으로 공비점을 넘기 어렵다는 뜻이다.
+> **Caution**: This does not mean that mixtures above 69.1 mol% IPA cannot exist. It means that, starting below the azeotrope, ordinary binary distillation at the same pressure cannot easily get past it.
 
-### 3.5. PPT 오른쪽 T-x-y 그래프 읽는 법
+### 3.5. How to read the T-x-y graph on the right of the slide
 
-기포점은 일정 압력에서 액체를 가열할 때 첫 기포가 생기는 온도, 이슬점은 증기를 냉각할 때 첫 액적이 생기는 온도이다. 두 곡선 사이가 기액 공존 영역이다. 우리 그래프에서는 두 곡선이 중간 조성의 최저온도 지점에서 만난다.
+The bubble point is the temperature at which the first bubble forms when a liquid is heated at constant pressure, and the dew point is the temperature at which the first droplet forms when a vapor is cooled. Vapor and liquid coexist in the region between the two curves. In our graph the two curves meet at a temperature minimum at an intermediate composition.
 
-| 항목 | 계산 결과 |
+| Item | Calculated result |
 |---|---|
-| 이성분 공비 조성 | x = y = 0.69109 |
-| 이성분 공비온도 | 79.93°C |
-| 순수 IPA 계산 비점 | 약 82.25°C |
-| 순수 물 계산 비점 | 약 99.99°C |
+| Binary azeotrope composition | x = y = 0.69109 |
+| Binary azeotrope temperature | 79.93°C |
+| Calculated boiling point of pure IPA | about 82.25°C |
+| Calculated boiling point of pure water | about 99.99°C |
 
-공비혼합물이 순수 IPA와 순수 물보다 낮은 온도에서 끓으므로 **최소비점 공비(minimum-boiling azeotrope)** 라고 부른다.
+The azeotropic mixture boils at a lower temperature than both pure IPA and pure water, so it is called a **minimum-boiling azeotrope**.
 
-### 3.6. 그래프를 어떻게 직접 계산했는가?
+### 3.6. How did we calculate the graphs ourselves?
 
-Wang et al. (1998)의 NRTL 파라미터와 Antoine 계수를 썼다. 액상 IPA 몰분율을 0에서 1까지 바꾸면서 전체 평형 증기압이 1 atm이 되는 기포점 온도를 Python으로 찾고, 그 온도에서 평형 증기 조성을 계산했다.
+We used the NRTL parameters and Antoine coefficients from Wang et al. (1998). Varying the liquid IPA mole fraction from 0 to 1, we used Python to find the bubble-point temperature at which the total equilibrium vapor pressure equals 1 atm, then calculated the equilibrium vapor composition at that temperature.
 
 $$
 \sum_i x_i \gamma_i(T, \mathbf{x}) P_i^{\mathrm{sat}}(T) = P = 1\ \mathrm{atm}
 $$
 
-같은 계산 결과를 x-y 좌표로 그리면 왼쪽 그래프, x-T·y-T 좌표로 그리면 오른쪽 그래프가 된다. Li et al. (2008)의 실험점 11개를 따로 표시하고 오차를 평가했다. 최종 계산에서 Li 데이터로 Wang 파라미터를 다시 회귀하지 않았다.
+Plotting the same results in x-y coordinates gives the left graph, and plotting them in x-T and y-T coordinates gives the right graph. We plotted the 11 experimental points from Li et al. (2008) separately and evaluated the error. The final calculation did not re-regress the Wang parameters against the Li data.
 
-**예상 질문**
+**Likely questions**
 
-- **Q. 공비점에서는 왜 단수를 아무리 늘려도 안 되는가?**
-  공비점에서는 평형 기상과 액상의 조성이 같아서 한 평형단에서 농축 효과가 없다. 단수를 늘려도 이성분 공비 한계를 넘을 수 없다.
-- **Q. NRTL 파라미터는 직접 피팅했는가?**
-  최종 모델은 Wang의 문헌 파라미터를 썼다. Li의 실험값은 최종 모델의 예측과 비교하는 용도로만 썼다.
+- **Q. Why does adding more stages not help at the azeotrope?**
+  At the azeotrope the equilibrium vapor and liquid have the same composition, so a stage gives no enrichment. Adding stages cannot get past the binary azeotropic limit.
+- **Q. Did you fit the NRTL parameters yourselves?**
+  The final model uses Wang's literature parameters. The Li data were used only for comparison with the predictions of the final model.
 
-> **다음 장 연결**: 원료의 IPA 농도는 공비점보다 낮으므로 같은 압력에서 일반 증류를 반복하는 것만으로는 목표 순도에 도달하기 어렵습니다. 그래서 혼합물의 평형 자체를 바꾸거나 다른 분리 원리를 결합해야 합니다.
+> **Link to the next slide**: The IPA concentration in the feed is below the azeotrope, so repeating ordinary distillation at the same pressure cannot easily reach the target purity. We therefore need to change the equilibrium of the mixture itself or combine distillation with another separation principle.
 
 ---
 
-## 4페이지 | 공비점을 넘는 방법: 왜 불균일 공비증류를 선택했는가?
+## Slide 4 | Ways Past the Azeotrope: Why Heterogeneous Azeotropic Distillation?
 
-### 4.1. 압력변동 증류 (Pressure Swing Distillation)
+### 4.1. Pressure-swing distillation
 
-공비점의 조성과 온도는 압력에 따라 달라질 수 있다. 예를 들어 저압에서 공비 조성이 70%, 고압에서 80%라면 압력이 다른 두 탑으로 한 탑의 공비 한계를 다른 탑에서 극복할 수 있다(숫자는 원리 설명용 가상 예시).
+The composition and temperature of an azeotrope can change with pressure. For example, if the azeotropic composition were 70% at low pressure and 80% at high pressure, two columns at different pressures could each overcome the azeotropic limit of the other (these numbers are hypothetical and only illustrate the principle).
 
-- 장점: 제3성분을 넣지 않는다.
-- 고려 사항: 압력에 따라 공비 조성이 충분히 움직여야 하고, 서로 다른 압력에서 운전하는 장치 비용과 에너지를 따져야 한다.
+- Advantage: no third component is added.
+- Considerations: the azeotropic composition must shift enough with pressure, and the equipment cost and energy of operating at two different pressures have to be weighed.
 
-### 4.2. 추출증류 (Extractive Distillation)
+### 4.2. Extractive distillation
 
-보통 고비점 용매를 넣어 두 성분의 활동도계수를 서로 다르게 바꾼다. 원래 공비점에서 $\alpha = 1$이었다면 적절한 용매로 $\alpha$를 1에서 벗어나게 해 다시 분리한다. 핵심은 끓는점 높은 물질을 넣는 것 자체가 아니라 **상대휘발도를 바꾸는 것**이다. 넣은 용매를 다시 분리·재사용하는 공정도 필요할 수 있다.
+A solvent, usually high-boiling, is added to change the activity coefficients of the two components by different amounts. If $\alpha = 1$ at the original azeotrope, a suitable solvent moves $\alpha$ away from 1 and makes separation possible again. The key is not adding a high-boiling substance as such, but **changing the relative volatility**. An additional step to separate and reuse the solvent may also be needed.
 
-### 4.3. 불균일 공비증류 (Heterogeneous Azeotropic Distillation)
+### 4.3. Heterogeneous azeotropic distillation
 
-Cyclohexane처럼 새로운 저비점 불균일 공비를 만드는 엔트레이너를 넣는다. 공비에 가까운 혼합물을 탑정으로 보내 응축한 뒤 두 액상으로 나누고, 각 액상을 다른 경로로 보내 기존 기액평형의 분리 한계를 우회한다.
+An entrainer that forms a new low-boiling heterogeneous azeotrope, such as cyclohexane, is added. A mixture close to the azeotrope is sent overhead, condensed, and split into two liquid phases, and each phase is sent along a different path to bypass the limit of the original vapor–liquid equilibrium.
 
-| 방법 | 핵심 원리 | 주요 고려 사항 |
+| Method | Key principle | Main considerations |
 |---|---|---|
-| 압력변동 증류 | 압력에 따른 공비 조성 변화 | 공비 조성의 압력 민감도 |
-| 추출증류 | 용매에 따른 상대휘발도 변화 | 용매의 선택성 및 회수 |
-| 불균일 공비증류 | 새 공비 형성 + 액액분리 | 두 액상 형성 및 엔트레이너 재순환 |
+| Pressure-swing distillation | Azeotropic composition changes with pressure | Pressure sensitivity of the azeotropic composition |
+| Extractive distillation | Relative volatility changes with a solvent | Solvent selectivity and recovery |
+| Heterogeneous azeotropic distillation | New azeotrope + liquid–liquid separation | Formation of two liquid phases and entrainer recycle |
 
-Cyclohexane의 비혼화성과 3성분 상평형을 직접 분석하고, 디캔터로 용매와 IPA를 재순환하는 구조를 설계할 수 있다는 점 때문에 불균일 공비증류를 선택했다.
+We chose heterogeneous azeotropic distillation because we could directly analyze the immiscibility of cyclohexane and the ternary phase equilibrium, and design a structure that recycles both the solvent and IPA by means of a decanter.
 
-**예상 질문**
+**Likely questions**
 
-- **Q. 이 방법이 압력변동 증류나 추출증류보다 경제적인가?**
-  세 공정의 경제성을 비교하지 않았으므로 단정할 수 없다. 이번 연구의 초점은 불균일 공비증류의 열역학적 가능성과 재순환 회수공정의 성능이다.
-- **Q. 엔트레이너란?**
-  분리 대상 혼합물에 넣어 평형 거동을 바꾸고 새로운 분리 경로를 만드는 물질이다. 이번에는 Cyclohexane을 썼다.
+- **Q. Is this method more economical than pressure-swing or extractive distillation?**
+  We did not compare the economics of the three processes, so we cannot say. This study focuses on the thermodynamic feasibility of heterogeneous azeotropic distillation and the performance of the recovery process with recycles.
+- **Q. What is an entrainer?**
+  A substance added to the mixture to change its equilibrium behavior and open a new separation path. Here we used cyclohexane.
 
-> **다음 장 연결**: 저희가 선택한 방법은 새로운 공비를 만들면서 응축액을 두 액상으로 나눌 수 있다는 특징이 있습니다. 그 원리를 3성분 삼각조성도로 확인했습니다.
+> **Link to the next slide**: The method we chose forms a new azeotrope and also lets us split the condensate into two liquid phases. We confirmed the principle on a ternary diagram.
 
 ---
 
-## 5페이지 | 불균일 공비증류의 원리와 삼각조성도
+## Slide 5 | Principle of Heterogeneous Azeotropic Distillation and the Ternary Diagram
 
-이번 발표의 핵심 이론이다. “공비온도가 내려가서 분리된다”로만 외우면 부족하다. **새로운 저비점 공비를 만들고, 이를 응축해 서로 다른 두 액상으로 나눈 뒤, 각 액상을 다른 경로로 보내는 것**이 진짜 핵심이다.
+This is the core theory of the presentation. Memorizing only "the azeotropic temperature drops, so it separates" is not enough. The real point is to **create a new low-boiling azeotrope, condense it to form two different liquid phases, and send each phase along a different path**.
 
-### 5.1. 공비온도가 낮아지는 진짜 이유: 분자 간 상호작용의 비이상성
+### 5.1. The real reason the azeotropic temperature drops: nonideal intermolecular interactions
 
-물은 극성 분자이고 물끼리 수소결합을 만든다. Cyclohexane은 무극성 탄화수소라서 물의 수소결합 네트워크에 잘 끼지 못한다.
+Water is a polar molecule, and water molecules form hydrogen bonds with one another. Cyclohexane is a nonpolar hydrocarbon, so it does not fit well into the hydrogen-bond network of water.
 
-직관적으로는 “서로 섞이기 싫어한다”고 표현할 수 있다. 정확히는 다른 종류 분자 사이의 상호작용이 상대적으로 불리해서 혼합 자유에너지에 강한 비이상성이 나타나는 것이고, 이것이 활동도계수와 액액분리에 반영된다.
+Intuitively, we can say "they do not like to mix". More precisely, the interactions between unlike molecules are relatively unfavorable, so the free energy of mixing shows strong nonideality, which is reflected in the activity coefficients and in liquid–liquid separation.
 
-혼합물이 끓는 조건은 각 성분의 평형 분압 합이 외부 압력과 같아지는 것이다.
+A mixture boils when the sum of the equilibrium partial pressures of its components equals the external pressure.
 
 $$
 P = \sum_i x_i \gamma_i P_i^{\mathrm{sat}}(T)
 $$
 
-양의 비이상성($\gamma_i > 1$) 때문에 같은 온도에서 전체 평형 증기압이 커지면, 더 낮은 온도에서도 외부 압력에 도달할 수 있다. 이 식은 단일 액상 기준이고, 두 액상이 있으면 각 액상이 공통의 기상과 평형을 이뤄야 한다.
+If positive nonideality ($\gamma_i > 1$) raises the total equilibrium vapor pressure at a given temperature, the mixture can reach the external pressure at a lower temperature. This equation is for a single liquid phase; when two liquid phases are present, each must be in equilibrium with the common vapor phase.
 
-| 혼합계 | 공비온도 |
+| Mixture | Azeotropic temperature |
 |---|---|
 | IPA–Water | 79.93°C |
 | IPA–Water–Cyclohexane | **63.87°C** |
 
-약 16°C 차이가 난다. 다만 활동도계수가 크다고 모든 혼합물에서 공비가 생기는 것은 아니다. 실제 평형 방정식을 풀어 공비점이 있는지 확인해야 한다.
+The difference is about 16°C. A large activity coefficient does not mean that every mixture forms an azeotrope, though. The actual equilibrium equations have to be solved to confirm that an azeotrope exists.
 
-### 5.2. 왜 Cyclohexane이 물을 탑정으로 끌고 올라가는가?
+### 5.2. Why does cyclohexane carry water up to the top?
 
-새로운 공비증기의 조성:
+Composition of the new azeotropic vapor:
 
-| 성분 | 몰분율 |
+| Component | Mole fraction |
 |---|---|
 | IPA | 0.2561 |
 | Cyclohexane | 0.5283 |
 | Water | 0.2156 |
 
-순수한 물은 1 atm에서 약 100°C에 끓지만, 이 공비혼합물에서는 약 63.87°C에서도 증기의 약 21.56 mol%가 물이다. Cyclohexane을 포함한 낮은 비점의 혼합 증기로 물을 탑정 쪽으로 옮기는 새 경로가 생긴 것이고, 이를 “물을 끌고 올라간다”고 표현할 수 있다.
+Pure water boils at about 100°C at 1 atm, but in this azeotropic mixture about 21.56 mol% of the vapor is water even at about 63.87°C. The low-boiling vapor mixture containing cyclohexane opens a new path for moving water toward the top, which we can describe as "carrying the water up".
 
-단, “가장 비점이 낮은 물질이 무조건 먼저 올라간다”는 식으로 설명하지 않는다. 실제 탑정·탑저 조성은 각 단의 기액평형, 환류, 원료 조성, 단수, 물질수지, 운전조건으로 정해진다.
+Do not explain it as "the lowest-boiling substance always goes up first". The actual top and bottom compositions are determined by the vapor–liquid equilibrium on each stage, the reflux, the feed composition, the number of stages, the material balance, and the operating conditions.
 
-실제 최종 DWSIM에서 T-101 탑정 온도는 약 **64.12°C**였고, 탑정 증기 조성도 이론 공비점에 가까웠다.
+In the final DWSIM model, the T-101 top temperature was about **64.12°C**, and the top vapor composition was also close to the theoretical azeotrope.
 
-### 5.3. 불균일 공비와 균일 공비의 차이
+### 5.3. Heterogeneous versus homogeneous azeotropes
 
-균일 공비에서는 하나의 액상과 기상의 조성이 같다. 불균일 공비에서는 서로 다른 두 액상과 하나의 기상이 평형을 이룬다.
+In a homogeneous azeotrope, a single liquid phase and the vapor have the same composition. In a heterogeneous azeotrope, two different liquid phases and one vapor phase are in equilibrium.
 
-각 액상 조성이 기상 조성과 같은 것은 아니다. 두 액상을 적절한 몰수 비율로 합한 **전체 액상 조성**이 공비증기 조성과 일치한다.
+Neither liquid phase has the same composition as the vapor on its own. The **overall liquid composition**, obtained by combining the two liquid phases in the right molar ratio, matches the azeotropic vapor composition.
 
 $$
 y_i = \beta\, x_i^{A} + (1-\beta)\, x_i^{O}
 $$
 
-$\beta$는 두 액상 전체 몰수 중 수상(A)의 비율이다.
+$\beta$ is the fraction of the total liquid moles that is in the aqueous phase (A).
 
-| 63.87°C 공비점 | 기상 V | 수상 A | 유기상 O |
+| Azeotrope at 63.87°C | Vapor V | Aqueous phase A | Organic phase O |
 |---|---|---|---|
 | IPA | 25.61% | 40.18% | 17.21% |
 | Cyclohexane | 52.83% | 2.76% | 81.69% |
 | Water | 21.56% | 57.06% | 1.10% |
 
-모두 몰분율 기준이다. (이 표로 IPA 식을 풀면 $\beta \approx 0.366$이고, 이 값으로 Cyclohexane·Water 조성도 다시 맞는다.)
+All values are on a mole basis. (Solving the IPA equation with this table gives $\beta \approx 0.366$, and this value also reproduces the cyclohexane and water compositions.)
 
-불균일 공비증기를 응축하면 하나의 제품으로 끝나지 않고, 조성이 다른 두 액상으로 나눠 활용할 수 있다. **공비점을 없애는 게 아니라 새로운 공비와 액액분리라는 추가 분리 수단을 쓰는 것**이다.
+Condensing the heterogeneous azeotropic vapor does not leave us with a single product; it can be split into two liquid phases of different composition. **We do not remove the azeotrope. We use a new azeotrope plus liquid–liquid separation as an additional means of separation.**
 
-### 5.4. 삼각조성도를 왜 그렸는가?
+### 5.4. Why did we draw a ternary diagram?
 
-세 성분 몰분율의 합은 항상 1이라서 독립 변수는 두 개이다. 그래서 평면 삼각형 위의 한 점으로 조성을 나타낼 수 있다.
+The mole fractions of three components always sum to 1, so there are only two independent variables. A composition can therefore be shown as one point on a flat triangle.
 
-- 위쪽 꼭짓점: 순수 IPA
-- 왼쪽 아래 꼭짓점: 순수 Water
-- 오른쪽 아래 꼭짓점: 순수 Cyclohexane
-- 변 위: 두 성분만 존재
-- 내부: 세 성분 모두 존재
+- Top vertex: pure IPA
+- Bottom-left vertex: pure water
+- Bottom-right vertex: pure cyclohexane
+- On an edge: only two components present
+- Inside: all three components present
 
-예: (IPA, CyH, Water) = (0.30, 0.20, 0.50)은 삼각형 내부의 한 점이다. Python으로 계산한 조성을 평면 좌표로 변환해 찍었다. 눈대중으로 찍은 점이 아니다.
+Example: (IPA, CyH, Water) = (0.30, 0.20, 0.50) is a point inside the triangle. We converted the compositions calculated in Python into plane coordinates and plotted them. The points were not placed by eye.
 
-### 5.5. Figure 3의 선 읽는 법
+### 5.5. How to read the lines in Figure 3
 
-| 그림 요소 | 물리적 의미 | 연구에서의 활용 |
+| Element | Physical meaning | Use in this study |
 |---|---|---|
-| 파란색 Binodal | 두 액상이 공존하는 평형 액상 조성의 경계 | 디캔터로 액액분리가 가능한 근거 |
-| 파란색 Tie-line | 서로 평형인 두 액상 조성을 연결 | 분리 후 각 액상의 조성 |
-| 분홍색 Residue Curve | 단순 증류에서 증기가 빠질 때 남은 액체 조성의 변화 방향 | 증류 거동과 도달 가능한 조성 이해 |
-| 보라색 Distillation Boundary | 잔류곡선 거동이 다른 영역의 경계 | 증류 경로의 제약 이해 |
-| Plait Point | 두 액상의 조성 차이가 사라지는 극한점 | Tie-line 길이가 0에 접근 |
+| Blue binodal | Boundary of the equilibrium liquid compositions where two liquid phases coexist | Basis for liquid–liquid separation in the decanter |
+| Blue tie-lines | Connect the compositions of two liquid phases in equilibrium | Composition of each liquid phase after separation |
+| Pink residue curves | Direction in which the remaining liquid composition moves as vapor leaves in simple distillation | Understanding distillation behavior and reachable compositions |
+| Purple distillation boundary | Boundary between regions with different residue-curve behavior | Understanding constraints on distillation paths |
+| Plait point | Limiting point where the two liquid phases become identical | Tie-line length approaches 0 |
 
-현재 DWSIM과 가장 직접 연결되는 것은 **두 액상 공존영역과 Tie-line**이다. 잔류곡선과 증류 경계는 전체 증류 거동 이해용이고, 8단 단수나 공급단을 정하는 데 직접 쓰지 않았다.
+The parts most directly linked to the current DWSIM model are the **two-liquid region and the tie-lines**. The residue curves and distillation boundary help explain the overall distillation behavior; we did not use them directly to set the 8 stages or the feed stages.
 
-> **온도 구분 주의**: 파란색 곡선과 Tie-line은 1 atm **등압 VLLE** 계산 결과라서 점마다 평형 온도가 다를 수 있다. 주황색 AO–Inlet–OR은 따로 표시한 **40°C 등온 LLE** 결과이다. 파란 공존영역 전체를 40°C 등온 LLE 경계라고 설명하면 안 된다.
+> **Keep the temperatures apart**: The blue curve and tie-lines come from a 1 atm **isobaric VLLE** calculation, so the equilibrium temperature can differ from point to point. The orange AO–Inlet–OR line is a separate **40°C isothermal LLE** result. Do not describe the whole blue region as the 40°C isothermal LLE boundary.
 
-### 5.6. 왜 40°C로 냉각하는가?
+### 5.6. Why cool to 40°C?
 
-63.87°C는 이론적인 3성분 불균일 공비온도이고, 40°C는 시뮬레이션의 디캔터 운전온도이다.
+63.87°C is the theoretical temperature of the ternary heterogeneous azeotrope, and 40°C is the operating temperature of the decanter in the simulation.
 
-T-101 탑정에서 약 64.12°C 증기가 나온다. E-101에서 응축하고 40°C로 냉각하면 전체 조성이 같아도 액상 평형 상태는 달라질 수 있다. 온도가 바뀌면 NRTL 활동도계수와 평형 두 액상의 조성도 바뀌기 때문이다.
+Vapor leaves the top of T-101 at about 64.12°C. When it is condensed in E-101 and cooled to 40°C, the liquid equilibrium state can change even though the overall composition stays the same, because the NRTL activity coefficients and the compositions of the two equilibrium liquid phases depend on temperature.
 
-40°C는 최적화 결과가 아니라 **기준 운전조건**이다. 이 온도에서 두 액상으로 분리되는 것을 확인했다.
+40°C is a **reference operating condition**, not the result of an optimization. We confirmed that the mixture splits into two liquid phases at this temperature.
 
-### 5.7. 주황색 점 AO, Inlet, OR은 어떻게 정했는가?
+### 5.7. How were the orange points AO, Inlet, and OR determined?
 
-Inlet은 디캔터로 들어오는 전체 응축액 조성이며 T-101의 DWSIM 결과에서 얻는다. 이 조성, 온도, Wang NRTL 파라미터로 Python에서 액액평형을 따로 풀었다.
+Inlet is the overall composition of the condensate entering the decanter and comes from the DWSIM result for T-101. Using this composition, the temperature, and the Wang NRTL parameters, we solved the liquid–liquid equilibrium separately in Python.
 
-일정 온도·압력에서 안정한 상태는 전체 Gibbs 에너지가 최소인 상태이다. 액체가 두 상으로 나뉘면 각 성분은 두 액상에서 화학퍼텐셜이 같아야 한다.
+At constant temperature and pressure, the stable state is the one with the lowest total Gibbs energy. When a liquid splits into two phases, each component must have the same chemical potential in both.
 
 $$
 \mu_i^{A} = \mu_i^{O}
 $$
 
-두 액상이 같은 기준상태를 쓰면 다음과 같이 정리된다.
+If both liquid phases use the same reference state, this becomes:
 
 $$
 x_i^{A} \gamma_i^{A} = x_i^{O} \gamma_i^{O}
 \qquad (i = \mathrm{IPA},\ \mathrm{CyH},\ \mathrm{W})
 $$
 
-두 액상의 농도가 달라도 화학퍼텐셜이 같으면 알짜 물질 이동이 없는 평형이 가능하다. Python에서는 이 조건과 전체 물질수지를 동시에 만족하는 두 액상 조성을 계산했다.
+Even if the concentrations in the two liquid phases differ, equal chemical potentials mean an equilibrium with no net mass transfer is possible. In Python we calculated the two liquid compositions that satisfy this condition and the overall material balance at the same time.
 
-| 성분 (mol%) | Inlet | AO 수상 | OR 유기상 |
+| Component (mol%) | Inlet | AO (aqueous) | OR (organic) |
 |---|---|---|---|
 | IPA | 25.88 | 44.09 | 14.31 |
 | Cyclohexane | 53.30 | 3.49 | 84.95 |
 | Water | 20.82 | 52.42 | 0.74 |
 
-AO는 물이 많지만 IPA도 44.09 mol%나 들어 있다. OR은 Cyclohexane이 풍부하고 물은 0.74 mol% 정도이다. 그래서 유기상은 용매 재사용을 위해 T-101로 보내고, 수상은 버리지 않고 T-102에서 IPA를 추가 회수한다. **두 번째 증류탑이 필요한 이유**이다.
+AO is rich in water but still contains 44.09 mol% IPA. OR is rich in cyclohexane and contains only about 0.74 mol% water. The organic phase is therefore sent back to T-101 to reuse the solvent, and the aqueous phase is not discarded but sent to T-102 to recover more IPA. **This is why a second distillation column is needed.**
 
-### 5.8. Lever Rule: 조성만 알아도 각 액상의 양을 구할 수 있다
+### 5.8. Lever rule: composition alone gives the amount of each liquid phase
 
-Tie-line 양 끝은 서로 평형인 두 액상의 조성이고, 가운데 Inlet은 분리 전 전체 평균 조성이다. Inlet은 세 번째 액상이 아니다.
+The two ends of the tie-line are the compositions of the two liquid phases in equilibrium, and Inlet in the middle is the overall average composition before separation. Inlet is not a third liquid phase.
 
-전체 조성은 두 액상의 몰수 가중평균이다.
+The overall composition is the mole-weighted average of the two liquid phases.
 
 $$
 F\, z_i = A\, x_i^{A} + O\, x_i^{O}, \qquad F = A + O
 $$
 
-IPA 식을 정리하면:
+Rearranging the IPA equation:
 
 $$
 \frac{A}{F} = \frac{z_{\mathrm{IPA}} - x_{\mathrm{IPA}}^{O}}{x_{\mathrm{IPA}}^{A} - x_{\mathrm{IPA}}^{O}}
 = \frac{0.25882 - 0.14312}{0.44095 - 0.14312} \approx 0.3885
 $$
 
-삼각조성도에서 Inlet부터 반대쪽 끝점 OR까지의 거리를 전체 Tie-line 길이로 나눈 것과 같다. Inlet이 유기상 쪽에 더 가까우므로 유기상 양이 더 많다.
+On the ternary diagram this equals the distance from Inlet to the opposite end, OR, divided by the full tie-line length. Inlet lies closer to the organic side, so there is more organic phase.
 
-| 40°C 응축액 분배 | 몰수 비율 | 유량 (kmol/h) |
+| Split of the 40°C condensate | Mole fraction of total | Flow rate (kmol/h) |
 |---|---|---|
-| AO 수상 | 38.85% | 87.84 |
-| OR 유기상 | 61.15% | 138.27 |
-| 전체 | 100% | 226.12 |
+| AO (aqueous) | 38.85% | 87.84 |
+| OR (organic) | 61.15% | 138.27 |
+| Total | 100% | 226.12 |
 
-같은 NRTL 모델, 같은 전체 응축액 조성·유량을 쓴 Python과 DWSIM 결과가 일치했다. 이는 액액평형 계산 구현과 물질수지의 **일관성** 검증이며, 외부 실험 검증을 대신하지 않는다.
+Python and DWSIM gave matching results with the same NRTL model and the same overall condensate composition and flow rate. This checks the **consistency** of the LLE implementation and the material balance; it does not replace external experimental validation.
 
-**예상 질문**
+**Likely questions**
 
-- **Q. 삼각조성도를 왜 굳이 그렸는가?**
-  새로운 공비점과 액액분리 가능성을 확인하고, 40°C LLE의 분리 후 조성과 Lever Rule 분배 비율을 정량적으로 구하기 위해서이다.
-- **Q. 새 공비점이 있는데 어떻게 기존 공비 한계를 극복하는가?**
-  새 공비를 없애는 게 아니다. 응축하면 조성이 다른 두 액상으로 나뉘므로, 각 액상을 다른 경로로 보내는 추가 분리 자유도를 쓴다.
-- **Q. 40°C의 AO와 OR 조성은 임의로 정했는가?**
-  아니다. 전체 응축액 조성을 DWSIM에서 얻고, Wang NRTL로 그 조건의 평형 조성을 Python에서 따로 계산했다.
-- **Q. 파란색 Tie-line과 주황색 Tie-line의 차이는?**
-  파란색은 1 atm 등압 VLLE 결과로 온도가 변할 수 있다. 주황색은 40°C 등온 LLE 결과이다.
-- **Q. 수상을 바로 버리면 안 되는가?**
-  AO에는 IPA가 약 44.09 mol% 들어 있다. 그대로 버리면 IPA 손실이 크므로 회수탑을 추가했다.
+- **Q. Why go to the trouble of drawing a ternary diagram?**
+  To confirm the new azeotrope and the possibility of liquid–liquid separation, and to obtain the post-separation compositions and lever-rule split of the 40°C LLE quantitatively.
+- **Q. If there is a new azeotrope, how does it overcome the original azeotropic limit?**
+  We do not remove the new azeotrope. When condensed, it splits into two liquid phases of different composition, so we use the extra degree of freedom of sending each phase along a different path.
+- **Q. Did you choose the AO and OR compositions at 40°C arbitrarily?**
+  No. We took the overall condensate composition from DWSIM and calculated the equilibrium compositions at those conditions separately in Python with Wang NRTL.
+- **Q. What is the difference between the blue and orange tie-lines?**
+  Blue is the 1 atm isobaric VLLE result, where the temperature can vary. Orange is the 40°C isothermal LLE result.
+- **Q. Can't the aqueous phase simply be discarded?**
+  AO contains about 44.09 mol% IPA. Discarding it would lose a lot of IPA, so we added a recovery column.
 
-> **다음 장 연결**: 40°C에서 실제로 수상과 유기상으로 나뉘고, 수상에도 IPA가 상당히 남는 것을 확인했습니다. 그래서 유기상은 첫 번째 탑으로 재순환하고 수상은 두 번째 탑에서 다시 분리하는 구조를 만들었습니다.
+> **Link to the next slide**: We confirmed that the mixture really does split into an aqueous and an organic phase at 40°C, and that a considerable amount of IPA remains in the aqueous phase. We therefore built a structure that recycles the organic phase to the first column and separates the aqueous phase again in a second column.
 
 ---
 
-## 6페이지 | DWSIM 공정 설계: 왜 장치들을 이렇게 연결했는가?
+## Slide 6 | DWSIM Process Design: Why Are the Units Connected This Way?
 
-앞에서 액액분리가 가능하고 두 액상의 조성이 다르다는 것을 확인했다. 이제 그 성질로 IPA를 연속 생산하는 공정을 설계한다. 공정도를 볼 때는 장치 이름보다 **각 물질이 어디서 들어와서, 왜 그쪽으로 나가고, 왜 다시 돌아오는지** 따라가는 것이 중요하다.
+We have now confirmed that liquid–liquid separation is possible and that the two liquid phases have different compositions. Next we design a process that uses this property to produce IPA continuously. When looking at the flowsheet, following **where each substance enters, why it leaves that way, and why it comes back** matters more than the unit names.
 
-### 6.1. 전체 공정 구조
+### 6.1. Overall process structure
 
 ```
-신선 원료 FF + 보충 CyH + 재순환 D2 ──▶ 혼합기 M-101 ──▶ 공비증류탑 T-101
-T-101 탑저 ──▶ IPA 제품 B1
-T-101 탑정 V1 ──▶ 응축·냉각기 E-101 ──▶ 40°C 디캔터 V-101 ──▶ 수상 AO / 유기상 OR
-유기상 OR ──▶ T-101로 재순환 (용매 재사용)
-수상 AO ──▶ 회수탑 T-102 ──▶ 탑저 B2 (물 풍부, 배출)
-                         └─▶ 탑정 D2 ──▶ 혼합기로 재순환 (IPA 추가 회수)
+Fresh feed FF + make-up CyH + recycle D2 ──▶ mixer M-101 ──▶ azeotropic column T-101
+T-101 bottoms ──▶ IPA product B1
+T-101 top V1 ──▶ condenser/cooler E-101 ──▶ 40°C decanter V-101 ──▶ aqueous AO / organic OR
+Organic OR ──▶ recycled to T-101 (solvent reuse)
+Aqueous AO ──▶ recovery column T-102 ──▶ bottoms B2 (water-rich, discharged)
+                                     └─▶ distillate D2 ──▶ recycled to the mixer (further IPA recovery)
 ```
 
-| 주요 흐름 | 유량 (kmol/h) | 물리적 의미 |
+| Main stream | Flow rate (kmol/h) | Physical meaning |
 |---|---|---|
-| FF | 82.3848 | 외부에서 새로 들어오는 IPA–Water 혼합물 |
-| CyH 보충 | 0.2000 | 용매 손실 보충 |
-| D2 | 45.2598 | 회수탑에서 돌아온 IPA 함유 흐름 |
-| 혼합 원료 | 127.8447 | FF + CyH 보충 + D2 |
-| OR | 138.2732 | 디캔터 유기상 재순환 |
-| V1 | 226.1178 | T-101 탑정 증기 |
-| B1 | 40.0000 | IPA 제품 |
-| AO | 87.8446 | 디캔터 수상, T-102 공급 |
-| B2 | 42.5847 | 물이 풍부한 배출물 |
+| FF | 82.3848 | IPA–Water mixture entering from outside |
+| CyH make-up | 0.2000 | Replaces solvent losses |
+| D2 | 45.2598 | IPA-containing stream returned from the recovery column |
+| Mixed feed | 127.8447 | FF + CyH make-up + D2 |
+| OR | 138.2732 | Recycled organic phase from the decanter |
+| V1 | 226.1178 | T-101 top vapor |
+| B1 | 40.0000 | IPA product |
+| AO | 87.8446 | Decanter aqueous phase, feed to T-102 |
+| B2 | 42.5847 | Water-rich discharge |
 
-공정 전체로 보면 외부에서는 신선 원료와 보충 용매만 들어오고 B1, B2만 최종 배출된다. 나머지 재순환 흐름은 공정 내부를 도는 물질이다. 별도 기체 배출량은 0이다.
+For the process as a whole, only the fresh feed and make-up solvent enter from outside, and only B1 and B2 finally leave. The other recycle streams circulate inside the process. There is no separate gas discharge (0).
 
-### 6.2. STEP 1 — 혼합기 M-101
+### 6.2. STEP 1 — Mixer M-101
 
-| 항목 | 조건 |
+| Item | Condition |
 |---|---|
-| 총 몰유량 | 82.3848 kmol/h |
-| IPA 몰분율 | 0.61032 |
-| Water 몰분율 | 0.38968 |
-| 원료 온도 | 60°C |
-| 압력 | 1 atm |
+| Total molar flow | 82.3848 kmol/h |
+| IPA mole fraction | 0.61032 |
+| Water mole fraction | 0.38968 |
+| Feed temperature | 60°C |
+| Pressure | 1 atm |
 
-원료에는 Cyclohexane이 없다. IPA 약 50.28 kmol/h, 물 약 32.10 kmol/h가 들어 있다. 혼합기에는 신선 원료, 보충 Cyclohexane 0.20 kmol/h, 회수탑에서 돌아오는 D2 45.26 kmol/h가 들어간다.
+The feed contains no cyclohexane. It carries about 50.28 kmol/h of IPA and about 32.10 kmol/h of water. The mixer receives the fresh feed, 0.20 kmol/h of make-up cyclohexane, and 45.26 kmol/h of D2 returning from the recovery column.
 
 $$
 F_{\mathrm{mix}} = 82.3848 + 0.2000 + 45.2598 \approx 127.84\ \mathrm{kmol/h}
 $$
 
-혼합기 출구 유량이 신선 원료보다 큰 이유는 회수된 물질이 돌아오기 때문이다. 새 물질이 생긴 게 아니다.
+The mixer outlet flow is larger than the fresh feed because recovered material comes back. No new material has been created.
 
-디캔터의 OR은 혼합기를 거치지 않고 T-101에 따로 들어간다. 두 재순환 경로를 헷갈리지 말 것.
+OR from the decanter does not go through the mixer; it enters T-101 separately. Do not confuse the two recycle paths.
 
-### 6.3. STEP 2 — 공비증류탑 T-101
+### 6.3. STEP 2 — Azeotropic column T-101
 
-첫 번째 탑의 핵심 역할은 **고순도 IPA를 탑저 제품으로 얻는 것**이다.
+The main job of the first column is to **obtain high-purity IPA as the bottoms product**.
 
-혼합 원료 약 127.84 kmol/h와 Cyclohexane이 풍부한 OR 약 138.27 kmol/h가 들어간다. 탑 아래 재비기에서 열을 주면 증기가 생겨 올라가고, 탑 안에서 올라가는 증기와 내려오는 액체가 반복 접촉하며 각 단의 분배비에 따라 물질이 이동한다.
+About 127.84 kmol/h of mixed feed and about 138.27 kmol/h of cyclohexane-rich OR enter the column. Heat supplied by the reboiler at the bottom generates vapor that rises, and as rising vapor and descending liquid repeatedly make contact in the column, material moves according to the distribution ratios on each stage.
 
-Cyclohexane이 있으면 탑정에서 3성분 저비점 불균일 공비에 가까운 증기를 얻을 수 있다. 그래서 물과 Cyclohexane을 IPA 일부와 함께 탑정으로 보내고, 탑저에는 IPA가 풍부한 혼합물이 남는다.
+With cyclohexane present, the top vapor can approach the low-boiling ternary heterogeneous azeotrope. Water and cyclohexane therefore leave at the top together with some of the IPA, and an IPA-rich mixture remains at the bottom.
 
-| 항목 | 탑정 V1 | 탑저 B1 |
+| Item | Top V1 | Bottoms B1 |
 |---|---|---|
-| 유량 (kmol/h) | 226.12 | 40.00 |
-| 온도 | 약 64.12°C | 약 81.68°C |
+| Flow rate (kmol/h) | 226.12 | 40.00 |
+| Temperature | about 64.12°C | about 81.68°C |
 | IPA (mol%) | 25.88 | 99.14 |
 | Cyclohexane (mol%) | 53.30 | 0.50 |
 | Water (mol%) | 20.82 | 0.36 |
 
-이론 3성분 공비온도는 63.87°C, 유한 단수 탑의 계산 탑정 온도는 64.12°C이다. 조성과 온도 모두 공비점에 가깝지만 완전히 같지는 않다.
+The theoretical ternary azeotropic temperature is 63.87°C, and the calculated top temperature of the column with a finite number of stages is 64.12°C. Both the composition and the temperature are close to the azeotrope but not identical to it.
 
-**물은 고비점 성분인데 왜 탑정으로 가는가?** 순수성분 비점만으로 증류 거동을 판단하면 안 된다. 3성분계의 활동도계수, 기액평형, 공비, 운전조건이 중요하다. 물이 들어 있는 저비점 공비에 가까운 증기를 얻는 것이 이번 공정의 분리 전략이다.
+**Water is the high-boiling component, so why does it go to the top?** Distillation behavior cannot be judged from pure-component boiling points alone. What matters is the activity coefficients, vapor–liquid equilibrium, azeotropes, and operating conditions of the ternary system. The separation strategy of this process is to obtain a vapor close to a low-boiling azeotrope that contains water.
 
-### 6.4. STEP 3 — 응축·냉각기 E-101
+### 6.4. STEP 3 — Condenser/cooler E-101
 
-탑정 증기를 바로 디캔터에 넣을 수는 없다. 두 액상으로 나누려면 먼저 응축해야 한다. E-101은 열을 제거해 증기를 응축하고 40°C까지 냉각한다.
+The top vapor cannot go straight into the decanter. It has to be condensed before it can split into two liquid phases. E-101 removes heat to condense the vapor and cool it to 40°C.
 
-| 항목 | 냉각기 입구 | 냉각기 출구 |
+| Item | Cooler inlet | Cooler outlet |
 |---|---|---|
-| 온도 | 약 64.12°C | 40°C |
-| 총유량 | 226.12 kmol/h | 226.12 kmol/h |
-| 전체 IPA 몰분율 | 0.25882 | 0.25882 |
-| 전체 Water 몰분율 | 0.20816 | 0.20816 |
+| Temperature | about 64.12°C | 40°C |
+| Total flow | 226.12 kmol/h | 226.12 kmol/h |
+| Overall IPA mole fraction | 0.25882 | 0.25882 |
+| Overall water mole fraction | 0.20816 | 0.20816 |
 
-냉각기에서 물질이 빠져나가지 않으므로 전체 조성과 유량은 그대로이다. 하지만 온도가 바뀌면 상평형 상태가 달라지고, 이 조건에서 두 액상 분리가 가능하다.
+No material leaves in the cooler, so the overall composition and flow rate stay the same. The change in temperature changes the phase equilibrium, however, and at these conditions the liquid can split into two phases.
 
-### 6.5. STEP 4 — 디캔터 V-101
+### 6.5. STEP 4 — Decanter V-101
 
-디캔터는 서로 다른 두 액상을 나누는 장치이다. 반응이나 추가 증류가 일어나지 않는다. 앞의 40°C LLE와 Lever Rule이 실제로 적용되는 곳이다.
+The decanter separates the two different liquid phases. No reaction or further distillation takes place in it. This is where the 40°C LLE and lever rule described earlier actually apply.
 
-| 구분 | AO 수상 | OR 유기상 |
+| Item | AO (aqueous) | OR (organic) |
 |---|---|---|
-| 전체 유량 (kmol/h) | 87.84 | 138.27 |
+| Total flow (kmol/h) | 87.84 | 138.27 |
 | IPA (mol%) | 44.09 | 14.31 |
 | Water (mol%) | 52.42 | 0.74 |
 | Cyclohexane (mol%) | 3.49 | 84.95 |
-| 분배 몰수 비율 | 38.85% | 61.15% |
+| Molar split | 38.85% | 61.15% |
 
-물과 Cyclohexane의 비혼화성 때문에 두 액상이 생긴다. 실제 장치에서는 밀도 차이와 충분한 체류시간으로 두 층을 나눈다. 위 분배율은 **몰수 비율**이지 층 높이나 부피비가 아니다.
+Two liquid phases form because water and cyclohexane are immiscible. In real equipment the two layers are separated by their density difference and sufficient residence time. The split above is a **molar ratio**, not a layer height or volume ratio.
 
-### 6.6. STEP 5 — 첫 번째 재순환 OR: 용매를 다시 쓴다
+### 6.6. STEP 5 — First recycle, OR: reusing the solvent
 
-OR에는 Cyclohexane 84.95 mol%, 물은 0.74 mol% 정도만 있다. 이 유기상을 T-101로 돌려보내면 엔트레이너를 반복 사용할 수 있다.
+OR contains 84.95 mol% cyclohexane and only about 0.74 mol% water. Returning this organic phase to T-101 lets us use the entrainer repeatedly.
 
-OR을 순수 Cyclohexane으로 정제해서 돌려보낼 필요는 없다. 이번 조건에서는 유기상 전체를 재순환했고, OR에 남은 IPA와 물도 T-101 물질수지에 포함된다.
+OR does not have to be purified to pure cyclohexane before it is returned. In this case the entire organic phase is recycled, and the IPA and water remaining in OR are included in the T-101 material balance.
 
-### 6.7. STEP 6 — 회수탑 T-102: 수상에 남은 IPA를 회수한다
+### 6.7. STEP 6 — Recovery column T-102: recovering the IPA left in the aqueous phase
 
-AO의 IPA 농도는 44.09 mol%이다. 그냥 폐수로 버리면 IPA 손실이 크다. AO 속 IPA 유량은:
+The IPA concentration in AO is 44.09 mol%. Discarding it as wastewater would lose a lot of IPA. The IPA flow in AO is:
 
 $$
 \dot{n}_{\mathrm{IPA,AO}} = 87.8446 \times 0.440945 \approx 38.73\ \mathrm{kmol/h}
 $$
 
-그래서 수상에서 IPA와 용매를 회수하고 물을 배출하는 두 번째 탑을 추가했다.
+We therefore added a second column that recovers IPA and solvent from the aqueous phase and discharges water.
 
-| 항목 | 공급 AO | 탑정 D2 | 탑저 B2 |
+| Item | Feed AO | Distillate D2 | Bottoms B2 |
 |---|---|---|---|
-| 총유량 (kmol/h) | 87.84 | 45.26 | 42.58 |
+| Total flow (kmol/h) | 87.84 | 45.26 | 42.58 |
 | IPA (mol%) | 44.09 | 62.11 | 24.95 |
 | Water (mol%) | 52.42 | 31.12 | 75.05 |
-| Cyclohexane (mol%) | 3.49 | 6.77 | 거의 0 |
+| Cyclohexane (mol%) | 3.49 | 6.77 | almost 0 |
 
-T-102에서 IPA는 탑정 쪽, 물은 탑저 쪽에 농축된다. 다만 B2에도 IPA가 약 25 mol% 남으므로 완전한 분리는 아니다.
+In T-102, IPA concentrates toward the top and water toward the bottom. The separation is not complete, though, since about 25 mol% IPA remains in B2.
 
-### 6.8. STEP 7 — 두 번째 재순환 D2: IPA를 다시 제품으로 만들 기회
+### 6.8. STEP 7 — Second recycle, D2: another chance to turn IPA into product
 
-IPA가 풍부한 D2를 혼합기로 돌려보낸다.
+The IPA-rich D2 is returned to the mixer.
 
 $$
 \dot{n}_{\mathrm{IPA,D2}} = 45.2598 \times 0.6211 \approx 28.11\ \mathrm{kmol/h},
@@ -552,81 +552,81 @@ $$
 \dot{n}_{\mathrm{IPA,B2}} = 42.5847 \times 0.24947 \approx 10.62\ \mathrm{kmol/h}
 $$
 
-AO 속 IPA 약 38.73 kmol/h 중 약 28.11 kmol/h가 D2로 공정 안에 돌아가고, 나머지 약 10.62 kmol/h는 B2로 나간다.
+Of the roughly 38.73 kmol/h of IPA in AO, about 28.11 kmol/h returns to the process in D2, and the remaining 10.62 kmol/h or so leaves in B2.
 
-이 28.11 kmol/h는 **최종 회수량이 아니다**. 아직 공정 안을 도는 IPA이고, 최종 회수량은 공정 밖으로 나가는 B1의 IPA로 계산한다.
+This 28.11 kmol/h is **not the final amount recovered**. It is IPA still circulating inside the process; the final recovery is calculated from the IPA that leaves the process in B1.
 
-> **OR 재순환의 주목적은 Cyclohexane 재사용, D2 재순환의 주목적은 수상 IPA 회수.** 두 경로의 역할을 나눠서 설명하면 공정 목적이 쉽게 전달된다.
+> **The main purpose of the OR recycle is to reuse cyclohexane, and the main purpose of the D2 recycle is to recover IPA from the aqueous phase.** Explaining the two paths separately makes the purpose of the process easy to follow.
 
-### 6.9. 신선 원료보다 탑정 증기량이 큰 이유
+### 6.9. Why the top vapor flow is larger than the fresh feed
 
-신선 원료는 82.38 kmol/h인데 V1은 226.12 kmol/h이다. 질량보존 위반처럼 보이지만 재순환 때문에 정상이다. T-101 전체 물질수지:
+The fresh feed is 82.38 kmol/h, but V1 is 226.12 kmol/h. This looks like a violation of mass conservation, but it is normal because of the recycles. Overall material balance on T-101:
 
 $$
-\underbrace{127.8447}_{\text{혼합 원료}} + \underbrace{138.2732}_{\text{OR}} \approx 266.12
+\underbrace{127.8447}_{\text{mixed feed}} + \underbrace{138.2732}_{\text{OR}} \approx 266.12
 \;=\;
 \underbrace{40.0000}_{\text{B1}} + \underbrace{226.1178}_{\text{V1}} \approx 266.12\ \mathrm{kmol/h}
 $$
 
-재순환액까지 함께 증류하므로 탑정 유량이 신선 원료보다 클 수 있다. 재순환은 용매와 IPA를 반복 사용할 수 있게 해 주지만 내부 가열·냉각 부하가 커질 수 있어 경제적 최적화도 필요하다.
+The recycled liquid is distilled as well, so the top flow can be larger than the fresh feed. Recycling lets us use the solvent and IPA repeatedly, but it can also increase the internal heating and cooling load, so economic optimization is needed too.
 
-### 6.10. 왜 Cyclohexane은 0.20 kmol/h만 보충하는가?
+### 6.10. Why is only 0.20 kmol/h of cyclohexane made up?
 
-외부 보충량과 내부 재순환량은 다른 개념이다. 공정 안의 Cyclohexane 대부분은 순환하고, 일부만 제품 불순물로 밖으로 나간다. B1의 Cyclohexane 손실량은:
+External make-up and internal recycle are different concepts. Most of the cyclohexane circulates inside the process, and only a small part leaves as an impurity in the product. The cyclohexane lost in B1 is:
 
 $$
 \dot{n}_{\mathrm{CyH,B1}} = 40.00 \times 0.0050 \approx 0.20\ \mathrm{kmol/h}
 $$
 
-지정한 보충량 0.20 kmol/h와 거의 같다. 정상상태에서 보충량과 손실량이 균형을 이뤄서 용매가 쌓이거나 바닥나지 않는다. 단, 기동 시 필요한 초기 용매 보유량과 기동 절차는 이번 정상상태 계산에서 평가하지 않았다.
+This is almost equal to the specified make-up of 0.20 kmol/h. At steady state, make-up and loss are balanced, so the solvent neither accumulates nor runs out. The initial solvent inventory needed for start-up and the start-up procedure were not evaluated in this steady-state calculation.
 
-### 6.11. 운전조건을 왜 그렇게 정했는가?
+### 6.11. Why were the operating conditions set this way?
 
-| 항목 | 기준값 | 설정 근거 및 주의점 |
+| Item | Reference value | Basis and cautions |
 |---|---|---|
-| 압력 | 1 atm | 상평형 계산 및 기준 운전조건 |
-| 열역학 모델 | Wang NRTL | 문헌 물성 파라미터 |
-| 신선 원료 | 82.3848 kmol/h | 기존 원료 설계 기준 |
-| 기준 탑정 증기량 V1 | 226.11776 kmol/h | 문헌 방법을 참고한 이상화 물질수지 계산 |
-| T-101 | 8단 | 예비 설계에서 채택한 기준 단수 |
-| T-102 | 8단 | 예비 설계에서 채택한 기준 단수 |
-| 디캔터 온도 | 40°C | 액액분리 기준 운전온도 |
-| B1 총유량 | 40 kmol/h | 설계자가 지정한 제품 유량 |
-| T-102 환류비 | 2.0 | 기준 운전조건 |
-| B2/AO | 48.477% | 기준 V1에 맞춘 별도 예비 물질수지 해 |
-| CyH 보충량 | 0.20 kmol/h | 지정한 기준 보충 유량 |
+| Pressure | 1 atm | Phase-equilibrium calculation and reference operating condition |
+| Thermodynamic model | Wang NRTL | Property parameters from the literature |
+| Fresh feed | 82.3848 kmol/h | Existing feed design basis |
+| Reference top vapor flow V1 | 226.11776 kmol/h | Idealized material balance following a literature method |
+| T-101 | 8 stages | Reference number of stages adopted in the preliminary design |
+| T-102 | 8 stages | Reference number of stages adopted in the preliminary design |
+| Decanter temperature | 40°C | Reference operating temperature for liquid–liquid separation |
+| Total B1 flow | 40 kmol/h | Product flow specified by the designer |
+| T-102 reflux ratio | 2.0 | Reference operating condition |
+| B2/AO | 48.477% | Separate preliminary material-balance solution matched to the reference V1 |
+| CyH make-up | 0.20 kmol/h | Specified reference make-up flow |
 
-- B1 유량은 직접 지정했지만 **IPA 순도 99.19 wt%는 지정한 값이 아니라 계산 결과**이다.
-- 기준 V1은 기존 이상화 물질수지 작도에서 산정한 값이다. 이를 만족하는 예비 물질수지 해로 회수탑 배출비를 정했고, 최종 DWSIM에서 V1과 B2 절대 유량을 동시에 강제 지정하지는 않았다. 따라서 V1이 기존 계산과 일치한 것은 설계 기준이 반영된 것이지 독립적인 예측 검증이 아니다.
-- 8단, 환류비 2.0, 디캔터 40°C는 **기준 운전점**이며 최적값이라고 주장하지 않는다. DWSIM의 단수 정의에 재비기·응축기가 포함될 수 있으므로 실제 트레이 수와도 구분한다.
-- 환류비는 보통 탑정 응축액 중 탑 안으로 돌아가는 액체 유량 $L$을 탑정 제품 유량 $D$로 나눈 $R = L/D$이다. **공정 전체를 도는 OR·D2 재순환 유량과 내부 환류비는 같은 지표가 아니다.**
+- We specified the B1 flow rate directly, but **the IPA purity of 99.19 wt% is a calculated result, not a specified value**.
+- The reference V1 comes from the earlier idealized material-balance construction. We set the recovery-column discharge ratio from a preliminary material-balance solution that satisfies it, and the final DWSIM model did not force V1 and the absolute B2 flow at the same time. The agreement of V1 with the earlier calculation therefore reflects the design basis; it is not an independent validation of a prediction.
+- 8 stages, a reflux ratio of 2.0, and a 40°C decanter are a **reference operating point**; we do not claim they are optimal. The DWSIM stage count may include the reboiler and condenser, so keep it distinct from the actual number of trays as well.
+- The reflux ratio is usually $R = L/D$, the liquid flow $L$ returned to the column from the overhead condensate divided by the distillate flow $D$. **The OR and D2 recycle flows that circulate through the whole process are not the same measure as the internal reflux ratio.**
 
-**예상 질문**
+**Likely questions**
 
-- **Q. 왜 증류탑이 두 개 필요한가?**
-  T-101은 최종 IPA 제품 생산, T-102는 디캔터 수상의 IPA 추가 회수와 물 배출이 목적이다.
-- **Q. 왜 OR은 다시 쓰고 AO는 다시 증류하는가?**
-  OR은 Cyclohexane이 풍부해서 엔트레이너로 재사용할 수 있고, AO는 물과 IPA가 많아서 추가 분리가 필요하다.
-- **Q. 8단이 최적이라는 걸 어떻게 알았는가?**
-  최적 단수를 구한 게 아니다. 두 탑의 기준 단수로 채택한 뒤 폐회로 정상상태 성능을 분석했다.
-- **Q. 왜 탑정 증기량이 226.12인가?**
-  기존 이상화 물질수지 계산에서 얻은 기준 유량을 반영했다. 문헌 숫자를 그대로 복사했거나 새 최적값을 구한 것으로 설명하지 않는다.
+- **Q. Why are two distillation columns needed?**
+  T-101 produces the final IPA product. T-102 recovers more IPA from the decanter's aqueous phase and discharges water.
+- **Q. Why is OR reused while AO is distilled again?**
+  OR is rich in cyclohexane and can be reused as the entrainer. AO contains a lot of water and IPA and needs further separation.
+- **Q. How do you know that 8 stages is optimal?**
+  We did not determine an optimal number of stages. We adopted 8 as the reference for both columns and then analyzed the closed-loop steady-state performance.
+- **Q. Why is the top vapor flow 226.12?**
+  It reflects the reference flow obtained from the earlier idealized material-balance calculation. Do not describe it as a number copied from the literature or as a newly found optimum.
 
-> **다음 장 연결**: 두 재순환을 모두 연결해 정상상태 계산을 수행했습니다. 이제 공정 밖에서 실제로 얻은 IPA 제품의 품질과, 원료 IPA를 얼마나 회수했는지를 구분해서 평가하겠습니다.
+> **Link to the next slide**: We closed both recycles and carried out the steady-state calculation. Now we will evaluate two things separately: the quality of the IPA product that actually leaves the process, and how much of the IPA in the feed was recovered.
 
 ---
 
-## 7페이지 | 공정 성능: 순도와 회수율은 무엇이 다른가?
+## Slide 7 | Process Performance: How Do Purity and Recovery Differ?
 
-### 7.1. 순도(Purity): 제품이 얼마나 깨끗한가?
+### 7.1. Purity: how clean is the product?
 
-최종 제품 B1은 40 kmol/h, IPA 몰분율은 0.9914288이다.
+The final product B1 is 40 kmol/h with an IPA mole fraction of 0.9914288.
 
 $$
 \dot{n}_{\mathrm{IPA,B1}} = 40.00 \times 0.9914288 \approx 39.66\ \mathrm{kmol/h}
 $$
 
-목표 순도는 몰분율이 아니라 **질량분율(wt%)** 이다. 성분마다 분자량이 다르므로 환산한다.
+The target purity is a **mass fraction (wt%)**, not a mole fraction. The components have different molar masses, so we convert.
 
 $$
 w_i = \frac{x_i M_i}{\sum_j x_j M_j}
@@ -634,28 +634,28 @@ w_i = \frac{x_i M_i}{\sum_j x_j M_j}
 (M_{\mathrm{IPA}} \approx 60.10,\ M_{\mathrm{CyH}} \approx 84.16,\ M_{\mathrm{W}} \approx 18.02\ \mathrm{g/mol})
 $$
 
-| B1 제품 성분 | 몰분율 기준 | 질량분율 기준 |
+| Component in B1 | Mole basis | Mass basis |
 |---|---|---|
 | IPA | 99.14% | **99.19%** |
 | Cyclohexane | 0.50% | 0.70% |
 | Water | 0.36% | 0.11% |
 
-Cyclohexane은 IPA보다 분자량이 커서 질량분율이 몰분율보다 크게 나오고, 물은 그 반대이다. 제품 순도 99.19 wt%는 팀 목표 99 wt%를 만족한다.
+Cyclohexane has a larger molar mass than IPA, so its mass fraction is higher than its mole fraction; for water it is the other way around. The product purity of 99.19 wt% meets the team target of 99 wt%.
 
-### 7.2. 회수율(Recovery): 처음 넣은 IPA 중 얼마나 얻었는가?
+### 7.2. Recovery: how much of the IPA we put in did we get back?
 
-순도는 **제품 속 IPA의 비율**, 회수율은 **처음 넣은 IPA 중 제품으로 나온 양의 비율**이다.
+Purity is the **fraction of the product that is IPA**, and recovery is the **fraction of the IPA fed that leaves as product**.
 
-예: 원료에 IPA 100 kg이 있고 그중 50 kg을 완전히 순수한 제품으로 얻으면 순도는 100%지만 회수율은 50%이다. 반대로 많이 회수해도 불순물이 섞이면 순도는 낮을 수 있다.
+Example: if the feed contains 100 kg of IPA and 50 kg of it is obtained as completely pure product, the purity is 100% but the recovery is only 50%. Conversely, even with high recovery, the purity can be low if impurities are mixed in.
 
-| 지표 | 분모 | 의미 |
+| Metric | Denominator | Meaning |
 |---|---|---|
-| 제품 순도 | 제품의 전체 질량 | 제품 품질 |
-| IPA 회수율 | 외부 신선 원료의 IPA 양 | 원료 활용 정도 |
+| Product purity | Total mass of the product | Product quality |
+| IPA recovery | IPA in the external fresh feed | How well the feed is used |
 
-같은 IPA 성분의 입출구를 비교할 때는 몰 기준과 질량 기준 회수율이 같다. 분자량이 분자·분모에서 약분되기 때문이다.
+When comparing the inlet and outlet of the same component, IPA, recovery is the same on a mole or mass basis because the molar mass cancels between numerator and denominator.
 
-### 7.3. 전체 회수율 계산
+### 7.3. Calculating the overall recovery
 
 $$
 \dot{n}_{\mathrm{IPA,FF}} = 82.3848 \times 0.61032 \approx 50.28\ \mathrm{kmol/h}
@@ -666,114 +666,114 @@ $$
 $$
 
 $$
-\text{회수율} = \frac{39.66}{50.28} \times 100 \approx 78.87\%
+\text{Recovery} = \frac{39.66}{50.28} \times 100 \approx 78.87\%
 $$
 
-> **최종 성능**: IPA 제품 순도 99.19 wt% / 전체 IPA 회수율 78.87%. 순도가 높다고 회수율이 자동으로 높아지지 않는다.
+> **Final performance**: IPA product purity 99.19 wt% / overall IPA recovery 78.87%. High purity does not automatically mean high recovery.
 
-분모에 OR이나 D2로 돌아오는 IPA를 더하면 안 된다. 같은 물질을 반복해서 세는 셈이다.
+Do not add the IPA returning in OR or D2 to the denominator. That would count the same material repeatedly.
 
-### 7.4. 회수하지 못한 IPA는 어디에 있는가?
+### 7.4. Where is the IPA that was not recovered?
 
-| 외부 IPA 물질수지 | IPA 유량 (kmol/h) | 신선 IPA 기준 |
+| External IPA balance | IPA flow (kmol/h) | Relative to fresh IPA |
 |---|---|---|
-| 신선 원료 | 50.28 | 100% |
-| B1 최종 제품 | 39.66 | 78.87% |
-| B2 물 쪽 배출 | 약 10.62 | 21.13% |
+| Fresh feed | 50.28 | 100% |
+| B1, final product | 39.66 | 78.87% |
+| B2, water-side discharge | about 10.62 | 21.13% |
 
-B2는 순수한 물이 아니라 물이 풍부한 혼합물이다. IPA 몰분율이 약 0.24947이므로:
+B2 is not pure water but a water-rich mixture. Its IPA mole fraction is about 0.24947, so:
 
 $$
 \dot{n}_{\mathrm{IPA,B2}} = 42.5847 \times 0.24947 \approx 10.62\ \mathrm{kmol/h}
 $$
 
-이 IPA가 밖으로 나간다. 개선해야 할 손실 지점이 여기라는 것을 알 수 있다.
+This IPA leaves the process, which tells us that this is the loss point to improve.
 
-### 7.5. 중요한 한계: 회수탑 성능만 개선하면 되는가?
+### 7.5. An important limit: is improving the recovery column enough?
 
-현재 B1 총유량이 40 kmol/h로 **지정**되어 있다는 점이 중요하다. B1이 완전히 순수한 IPA라고 해도 최대 회수율은:
+It is important that the total B1 flow is currently **specified** at 40 kmol/h. Even if B1 were completely pure IPA, the maximum recovery would be:
 
 $$
 R_{\max} = \frac{40.00}{50.28} \times 100 \approx 79.55\%
 $$
 
-그래서 회수탑 환류비만 높여서는 90~95% 회수율을 얻을 수 없다. 회수율을 크게 올리려면 B1 유량도 늘리고, 늘어난 제품 유량에서도 순도를 유지하도록 두 탑의 운전조건을 함께 바꿔야 한다.
+Raising the reflux ratio of the recovery column alone therefore cannot give a recovery of 90–95%. To raise recovery substantially, the B1 flow must also increase, and the operating conditions of both columns must be changed together so that purity is maintained at the higher product flow.
 
-**예상 질문**
+**Likely questions**
 
-- **Q. 순도가 99%인데 회수율은 왜 79% 정도인가?**
-  순도와 회수율은 다른 지표이고, 지정한 제품 유량이 회수율을 제한한다. 일부 IPA는 B2로 손실된다.
-- **Q. 재순환을 했으면 회수율이 100%가 되어야 하지 않는가?**
-  재순환은 손실을 줄이는 구조이지 모든 IPA 회수를 보장하지 않는다. 현재 분리 성능과 제품 유량 조건에서는 B2에 IPA가 남는다.
-- **Q. 재순환 전보다 회수율이 얼마나 늘었는가?**
-  같은 조건의 무재순환 대조 공정을 계산하지 않았으므로 증가 폭을 정량적으로 주장하지 않는다. 최종 폐회로 회수율 78.87%와 내부 D2의 IPA 재순환량은 구분해서 설명한다.
+- **Q. If the purity is 99%, why is the recovery only about 79%?**
+  Purity and recovery are different metrics, and the specified product flow limits the recovery. Some IPA is lost in B2.
+- **Q. With recycling, shouldn't the recovery be 100%?**
+  Recycling is a structure that reduces losses; it does not guarantee that all the IPA is recovered. At the current separation performance and product flow, IPA remains in B2.
+- **Q. How much did recovery increase compared with no recycle?**
+  We did not simulate a no-recycle case at the same conditions, so we do not claim a quantitative increase. Explain the final closed-loop recovery of 78.87% separately from the amount of IPA recycled internally in D2.
 
 ---
 
-## 8페이지 | 검증: 왜 이 결과를 믿을 수 있는가?
+## Slide 8 | Validation: Why Can We Trust These Results?
 
-DWSIM이 수렴했다고 결과가 실제와 일치하는 것은 아니다. 잘못된 물성 모델에서도 방정식을 만족하는 수치해는 나올 수 있다. 그래서 검증의 종류를 구분해야 한다.
+A converged DWSIM model does not mean that the results match reality. Even a wrong property model can give a numerical solution that satisfies the equations. We therefore need to distinguish between kinds of validation.
 
-| 검증 단계 | 무엇과 비교했는가? | 무엇을 확인했는가? |
+| Validation step | Compared with | What it confirmed |
 |---|---|---|
-| 이성분 VLE | Li 실험 데이터 | IPA–Water 모델의 예측 성능 |
-| 3성분 공비온도 | 기존 연구 문헌 | 공비온도 예측의 비교 일관성 |
-| 40°C LLE | Python vs DWSIM | 같은 물성 모델의 계산 구현 일관성 |
-| 전체 공정 | 재순환 및 외부 성분수지 | 정상상태 계산의 수치적 일관성 |
+| Binary VLE | Li experimental data | Predictive performance of the IPA–Water model |
+| Ternary azeotropic temperature | Previously published literature | Consistency of the azeotropic temperature prediction |
+| 40°C LLE | Python vs DWSIM | Consistency of implementation for the same property model |
+| Whole process | Recycle and external component balances | Numerical consistency of the steady-state calculation |
 
-### 8.1. 첫 번째 검증 — 이성분 기액평형 실험 비교
+### 8.1. First validation — binary vapor–liquid equilibrium against experiment
 
-NRTL은 활동도계수를 계산하는 모델의 구조이고, NRTL 파라미터는 실제 성분 간 상호작용을 반영하는 계수이다. 모델 이름이 같아도 파라미터가 다르면 상평형 결과가 달라진다.
+NRTL is the structure of a model for calculating activity coefficients, and the NRTL parameters are the coefficients that reflect the interactions between the actual components. Models with the same name give different phase-equilibrium results if the parameters differ.
 
-Wang et al. (1998) 파라미터로 IPA–Water VLE를 계산하고 Li et al. (2008)의 실험점 11개와 비교했다. 최종 계산은 Li 데이터로 재회귀하지 않았다.
+We calculated the IPA–Water VLE with the parameters of Wang et al. (1998) and compared it with the 11 experimental points of Li et al. (2008). The final calculation was not re-regressed against the Li data.
 
-RMSE(Root Mean Square Error)는 계산값과 실험값 사이 오차의 크기이다.
+RMSE (root mean square error) is the size of the error between calculated and experimental values.
 
 $$
-\mathrm{RMSE} = \sqrt{\frac{1}{N} \sum_{k=1}^{N} \left( \text{계산값}_k - \text{실험값}_k \right)^2 }
+\mathrm{RMSE} = \sqrt{\frac{1}{N} \sum_{k=1}^{N} \left( \text{calculated}_k - \text{experimental}_k \right)^2 }
 $$
 
-오차를 제곱해서 양·음의 오차가 서로 상쇄되지 않게 한다.
+Squaring the errors keeps positive and negative errors from canceling out.
 
-| 비교 항목 | RMSE |
+| Quantity compared | RMSE |
 |---|---|
-| 기포점 온도 | 0.165 K |
-| 기상 IPA 몰분율 | 0.01657 (약 1.66 mol%p) |
+| Bubble-point temperature | 0.165 K |
+| Vapor IPA mole fraction | 0.01657 (about 1.66 mol%p) |
 
-모든 조건에서 모델이 정확하다고 입증한 것이 아니라, **상압 IPA–Water VLE 예측이 비교적 잘 맞았다**고 설명한다.
+Do not say that the model was proven accurate at all conditions. Say that **the prediction of atmospheric-pressure IPA–Water VLE agreed fairly well**.
 
-### 8.2. 두 번째 검증 — 3성분 공비온도 문헌 비교
+### 8.2. Second validation — ternary azeotropic temperature against the literature
 
-이성분 VLE가 잘 맞아도 Cyclohexane을 넣은 3성분계 예측까지 보장되지는 않는다. 새로운 성분 간 상호작용이 추가되기 때문이다.
+Good agreement for binary VLE does not guarantee good predictions for the ternary system with cyclohexane, because new interactions between components are added.
 
-| 공비계 | 문헌 비교값 | Wang NRTL 계산값 | 절대 차이 |
+| Azeotropic system | Literature value | Wang NRTL value | Absolute difference |
 |---|---|---|---|
 | IPA–Water | 80.18°C | 79.93°C | 0.25°C |
 | IPA–Cyclohexane | 69.18°C | 69.43°C | 0.25°C |
-| Water–Cyclohexane | 약 69.5°C | 69.69°C | 약 0.19°C |
-| 3성분 불균일 공비 | 64.09°C | 63.87°C | 0.22°C |
+| Water–Cyclohexane | about 69.5°C | 69.69°C | about 0.19°C |
+| Ternary heterogeneous azeotrope | 64.09°C | 63.87°C | 0.22°C |
 
-공비온도는 문헌과 가까웠다. 하지만 공비온도가 맞아도 공비 조성이나 모든 액액평형 조성이 정확하다는 보장은 없다.
+The azeotropic temperatures were close to the literature. Matching azeotropic temperatures, however, does not guarantee that the azeotropic composition or every liquid–liquid equilibrium composition is accurate.
 
-### 8.3. 세 번째 검증 — 40°C LLE를 Python과 DWSIM에서 각각 계산
+### 8.3. Third validation — 40°C LLE calculated in both Python and DWSIM
 
-DWSIM의 응축액 전체 조성, 40°C, 1 atm, Wang NRTL로 Python에서 액액평형을 따로 계산했다. DWSIM의 AO·OR 조성을 정답으로 강제하지 않았다.
+Using the overall condensate composition from DWSIM, 40°C, 1 atm, and Wang NRTL, we calculated the liquid–liquid equilibrium separately in Python. We did not force the DWSIM AO and OR compositions as the answer.
 
-일정 온도·압력에서 안정한 평형은 Gibbs 에너지가 최소인 상태이다. Python에서 단일 액상과 두 액상 분리 상태의 무차원 혼합 Gibbs 에너지를 비교했다.
+At constant temperature and pressure, the stable equilibrium is the state with the lowest Gibbs energy. In Python we compared the dimensionless Gibbs energy of mixing of a single liquid phase with that of two separate liquid phases.
 
 $$
 \frac{\Delta G_{\mathrm{mix}}}{RT} = \sum_i x_i \ln\left( x_i \gamma_i \right)
-\quad(\text{두 액상이면 각 상의 값을 몰수 비율로 가중합})
+\quad(\text{for two liquid phases, the mole-weighted sum of each phase's value})
 $$
 
-| 상태 | 무차원 혼합 Gibbs 에너지 |
+| State | Dimensionless Gibbs energy of mixing |
 |---|---|
-| 단일 액상 | 약 −0.1022 |
-| 두 액상으로 분리 | 약 −0.2035 |
+| Single liquid phase | about −0.1022 |
+| Split into two liquid phases | about −0.2035 |
 
-두 액상 상태가 더 낮다. 적어도 단일 액상보다 두 액상으로 나뉘는 것이 열역학적으로 유리하다는 뜻이다. 이어서 화학퍼텐셜 평형조건과 전체 조성 수지를 만족하는 평형 조성을 풀고, Lever Rule로 유량을 구했다.
+The two-liquid state is lower. This means that splitting into two liquid phases is thermodynamically favored, at least over a single liquid phase. We then solved for the equilibrium compositions that satisfy equality of chemical potentials and the overall composition balance, and obtained the flow rates with the lever rule.
 
-| 항목 | Python | DWSIM |
+| Item | Python | DWSIM |
 |---|---|---|
 | AO IPA | 0.440945 | 0.440945 |
 | AO Cyclohexane | 0.034865 | 0.034865 |
@@ -781,329 +781,329 @@ $$
 | OR IPA | 0.143122 | 0.143122 |
 | OR Cyclohexane | 0.849486 | 0.849486 |
 | OR Water | 0.007392 | 0.007392 |
-| 수상 몰수 비율 | 38.849% | 38.849% |
-| AO 유량 (kmol/h) | 87.8446 | 87.8446 |
-| OR 유량 (kmol/h) | 138.2732 | 138.2732 |
+| Aqueous-phase mole fraction of total | 38.849% | 38.849% |
+| AO flow (kmol/h) | 87.8446 | 87.8446 |
+| OR flow (kmol/h) | 138.2732 | 138.2732 |
 
-이전 검증 기록에서 최대 조성 절대 차이는 약 $1.35 \times 10^{-10}$이었다.
+In our earlier validation record, the largest absolute difference in composition was about $1.35 \times 10^{-10}$.
 
-Python과 DWSIM은 다른 구현이지만 같은 Wang NRTL 파라미터와 같은 응축액 조건을 썼다. 일치는 **계산 구현의 일관성**을 보여 줄 뿐, 3성분 LLE가 실제 실험과 맞는다는 독립 검증은 아니다.
+Python and DWSIM are different implementations, but they used the same Wang NRTL parameters and the same condensate conditions. The agreement shows only the **consistency of the implementation**; it is not an independent validation that the ternary LLE matches real experiments.
 
-### 8.4. 네 번째 검증 — 재순환 계산의 수렴
+### 8.4. Fourth validation — convergence of the recycle calculation
 
-일방향 공정은 앞 장치 출력을 뒤 장치 입력으로 그대로 쓰면 된다. 재순환 공정은 뒤 장치 출력이 앞 장치 입력이 되므로 반복 계산이 필요하다.
+In a once-through process, the output of one unit is simply used as the input of the next. In a process with recycles, the output of a downstream unit becomes the input of an upstream one, so iteration is needed.
 
-예: OR 초기 유량을 140 kmol/h로 가정했는데 결과가 135 kmol/h면 가정과 결과가 다르다. 이를 수정하며 반복해서 재순환 전후의 유량·조성·온도가 일치하게 만든다.
+Example: if we assume an initial OR flow of 140 kmol/h and the result is 135 kmol/h, the assumption and the result differ. We correct it and iterate until the flow rate, composition, and temperature match before and after the recycle.
 
-현재 공정은 **REC-OR과 REC-D2 두 재순환을 실제로 연결하고 정상상태 계산을 수렴시킨 모델**이다. 단, 수렴은 방정식을 만족하는 정상상태 해를 찾았다는 뜻이다. 외란에 대한 안정성, 해의 유일성, 기동 가능성을 입증한 것은 아니다.
+The current process is **a model in which both recycles, REC-OR and REC-D2, are actually connected and the steady-state calculation has converged**. Convergence means that we found a steady-state solution that satisfies the equations. It does not prove stability against disturbances, uniqueness of the solution, or that the process can be started up.
 
-### 8.5. 외부 물질수지는 맞는가?
+### 8.5. Does the external material balance close?
 
-공정 전체를 하나의 큰 장치로 보면 내부 OR·D2 재순환은 상쇄되고 외부 흐름만 남는다.
+If we treat the whole process as one large unit, the internal OR and D2 recycles cancel out and only the external streams remain.
 
 $$
-\underbrace{82.3848}_{\text{FF}} + \underbrace{0.2000}_{\text{CyH 보충}} = 82.5848
+\underbrace{82.3848}_{\text{FF}} + \underbrace{0.2000}_{\text{CyH make-up}} = 82.5848
 \;\approx\;
 \underbrace{40.0000}_{\text{B1}} + \underbrace{42.5847}_{\text{B2}} = 82.5847\ \mathrm{kmol/h}
 $$
 
-전체 유입과 유출이 거의 같다. 더 엄밀하게는 성분별로도 확인해야 한다.
+The total inflow and outflow are almost equal. To be more rigorous, each component should also be checked.
 
-| 성분 | 수지 잔차 절댓값 (kmol/h) |
+| Component | Absolute balance residual (kmol/h) |
 |---|---|
 | IPA | 0.0001590 |
 | Cyclohexane | 0.0000688 |
 | Water | 0.0001708 |
 
-최대 잔차는 약 0.00017 kmol/h이다. 물질이 임의로 생기거나 사라지지 않고 정상상태 성분수지가 수치적으로 만족됨을 확인했다.
+The largest residual is about 0.00017 kmol/h. This confirms that no material appears or disappears and that the steady-state component balances are satisfied numerically.
 
-**예상 질문**
+**Likely questions**
 
-- **Q. 수렴했으면 실제로 안정한 공정인가?**
-  정상상태 수렴과 동적 안정성은 다르다. 외란, 제어, 기동·정지는 별도 동적 분석이 필요하다.
-- **Q. Python과 DWSIM의 일치가 실험 검증인가?**
-  아니다. 같은 모델의 계산 구현 일관성을 확인한 것이다. 3성분 LLE 실험값과 따로 비교해야 한다.
-- **Q. RMSE가 작으니 모든 조건에서 NRTL을 믿어도 되는가?**
-  아니다. 해당 실험 범위의 예측 성능을 확인한 것이다. 다른 온도·조성·상평형은 따로 검증해야 한다.
+- **Q. If it converged, is the process actually stable?**
+  Steady-state convergence and dynamic stability are different things. Disturbances, control, start-up, and shutdown need a separate dynamic analysis.
+- **Q. Is the agreement between Python and DWSIM an experimental validation?**
+  No. It confirms consistent implementation of the same model. The ternary LLE has to be compared separately with experimental values.
+- **Q. The RMSE is small, so can NRTL be trusted at all conditions?**
+  No. We confirmed predictive performance within that experimental range. Other temperatures, compositions, and types of phase equilibrium need separate validation.
 
-> **다음 장 연결**: 이처럼 모델을 실험·문헌과 비교하고, 액액평형을 Python과 DWSIM에서 교차 계산했으며, 재순환 물질수지도 확인했습니다. 다만 회수율, 경제성, 액액평형 실험 검증 등은 앞으로 개선해야 할 부분입니다.
+> **Link to the next slide**: We compared the model with experiments and literature, cross-checked the liquid–liquid equilibrium in Python and DWSIM, and confirmed the recycle material balance. Recovery, economics, and experimental validation of the liquid–liquid equilibrium remain to be improved.
 
 ---
 
-## 9페이지 | 연구의 한계와 개선 방향
+## Slide 9 | Limitations and Directions for Improvement
 
-한계는 부족한 점을 나열하는 게 아니다. 결과가 왜 이렇게 나왔고, 어떤 설계변수를 바꿔야 더 나은 공정이 되는지 물리적으로 설명하는 부분이다.
+Discussing limitations is not about listing shortcomings. It is where we explain physically why the results came out this way and which design variables should change to get a better process.
 
-### 9.1. 첫 번째 한계 — 목표 순도는 달성했지만 회수율이 낮다
+### 9.1. First limitation — the target purity was met, but recovery is low
 
-제품 순도 99.19 wt%, 회수율 78.87%. 원료 IPA는 50.28 kmol/h이고 제품 전체 유량은 40 kmol/h로 지정되어 있다.
+Product purity is 99.19 wt% and recovery is 78.87%. The feed contains 50.28 kmol/h of IPA, and the total product flow is specified at 40 kmol/h.
 
-제품이 100 mol% IPA라고 해도 최대 회수율은 약 **79.55%** 로, 실제 78.87%와 매우 가깝다. 즉 회수율이 낮은 이유를 T-102 단수나 환류비 부족으로만 해석하면 안 된다. **B1 지정 유량 자체가 회수량의 상한을 만든다.**
+Even if the product were 100 mol% IPA, the maximum recovery would be about **79.55%**, very close to the actual 78.87%. The low recovery should therefore not be put down only to too few stages or too little reflux in T-102. **The specified B1 flow itself sets the upper limit on the amount recovered.**
 
-B1의 IPA 몰순도를 현재와 비슷한 99.14%로 유지한다고 가정하면, 목표 회수율에 필요한 최소 제품 유량은:
+If we assume that the IPA mole purity of B1 stays near the current 99.14%, the minimum product flow needed for a target recovery is:
 
 $$
 B_1^{\mathrm{req}} = \frac{R_{\mathrm{target}} \times \dot{n}_{\mathrm{IPA,FF}}}{x_{\mathrm{IPA,B1}}}
 = \frac{R_{\mathrm{target}} \times 50.28}{0.9914}
 $$
 
-| 목표 IPA 회수율 | 가정한 제품 몰순도 | 필요한 제품 유량 (kmol/h, 약) |
+| Target IPA recovery | Assumed product mole purity | Required product flow (kmol/h, approx.) |
 |---|---|---|
-| 현재 조건 | 99.14% | 40.00 |
+| Current condition | 99.14% | 40.00 |
 | 90% | 99.14% | 45.65 |
 | 95% | 99.14% | 48.18 |
 | 99% | 99.14% | 50.21 |
 
-이 표는 설계 방향을 잡기 위한 물질수지 계산이다. 해당 유량과 순도를 동시에 달성할 수 있는지 시뮬레이션으로 확인한 것은 아니다.
+This table is a material-balance calculation to guide the design direction. We have not confirmed by simulation that these flow rates and purities can be achieved at the same time.
 
-개선 방향: T-101의 B1 유량을 높이면서 T-102의 환류비, 단수, 배출 조건, 전체 재순환을 함께 조정하고, 이때 순도와 열부하가 어떻게 바뀌는지 확인한다.
+Direction for improvement: raise the B1 flow of T-101 while adjusting the T-102 reflux ratio, number of stages, discharge conditions, and the overall recycle together, and check how purity and heat duty change.
 
-### 9.2. 두 번째 한계 — 최적 단수와 환류비를 찾은 것은 아니다
+### 9.2. Second limitation — we did not find the optimal number of stages or reflux ratio
 
-단수가 늘면 기체·액체가 평형에 가까워질 기회가 많아져 분리가 좋아질 수 있지만 탑 높이와 장치 비용이 늘 수 있다.
+More stages give the vapor and liquid more chances to approach equilibrium, which can improve separation, but column height and equipment cost can increase.
 
-환류비는 탑정 제품으로 내보내지 않고 탑 안으로 되돌리는 액체의 비율이다. 환류비가 커지면 기액 접촉과 내부 순환량이 늘어 분리에 유리할 수 있지만, 응축기·재비기에서 더 많은 열을 빼거나 넣어야 할 수 있다. 실제 최적설계는 순도, 회수율, 에너지 소비, 장치 비용의 관계를 함께 봐야 한다.
+The reflux ratio describes how much liquid is returned to the column instead of being taken off as distillate. A higher reflux ratio increases vapor–liquid contact and internal circulation, which can help separation, but the condenser and reboiler may have to remove or supply more heat. A true optimal design has to consider purity, recovery, energy use, and equipment cost together.
 
-| 바꿀 설계변수 | 확인할 결과 |
+| Design variable to change | Results to check |
 |---|---|
-| T-101 및 T-102 단수 | 제품 순도, 회수율, 장치 비용 |
-| 환류비 | 분리 성능, 재비기·응축기 열부하 |
-| 제품 유량 B1 | 회수율과 제품 순도 |
-| 디캔터 온도 | AO·OR 조성 및 분배 비율, 냉각 부하 |
-| 용매 보충 및 재순환 조건 | 용매 손실, 내부 유량, 에너지 소비 |
+| Number of stages in T-101 and T-102 | Product purity, recovery, equipment cost |
+| Reflux ratio | Separation performance, reboiler and condenser heat duty |
+| Product flow B1 | Recovery and product purity |
+| Decanter temperature | AO and OR compositions and split, cooling load |
+| Solvent make-up and recycle conditions | Solvent loss, internal flow rates, energy use |
 
-현재 8단 + 8단, T-102 환류비 2.0, 디캔터 40°C는 기준 운전조건이며 최적값이 아니다.
+The current 8 + 8 stages, T-102 reflux ratio of 2.0, and 40°C decanter are reference operating conditions, not optimal values.
 
-### 9.3. 에너지 소비량을 어떻게 해석하는가?
+### 9.3. How should the energy consumption be interpreted?
 
-재비기(Reboiler)는 탑 아래에서 액체 일부를 증발시키려고 열을 공급하는 장치, 응축기(Condenser)는 탑정 증기를 액체로 만들려고 열을 제거하는 장치이다.
+A reboiler supplies heat at the bottom of a column to evaporate part of the liquid, and a condenser removes heat to turn the top vapor into liquid.
 
-| 장치 | 열부하 크기 (kW) | 역할 |
+| Unit | Heat duty (kW) | Role |
 |---|---|---|
-| T-101 재비기 | 2,465.4 | 가열 및 증기 생성 |
-| T-102 재비기 | 1,675.2 | 가열 및 증기 생성 |
-| E-101 응축·냉각기 | 2,493.9 | 응축 및 40°C 냉각 |
-| T-102 응축기 | 1,573.9 | 탑정 증기 응축 |
-| **총 재비기 열부하** | **4,140.6** | 공급 열량 |
-| **총 냉각 열부하** | **4,067.8** | 제거 열량 |
+| T-101 reboiler | 2,465.4 | Heating and vapor generation |
+| T-102 reboiler | 1,675.2 | Heating and vapor generation |
+| E-101 condenser/cooler | 2,493.9 | Condensation and cooling to 40°C |
+| T-102 condenser | 1,573.9 | Condensation of the top vapor |
+| **Total reboiler duty** | **4,140.6** | Heat supplied |
+| **Total cooling duty** | **4,067.8** | Heat removed |
 
-kW는 에너지 전달률이다. 재비기 2,465.4 kW가 전기 사용량 2,465.4 kW라는 뜻이 아니다. 실제로는 스팀 등 여러 열원을 쓸 수 있다.
+kW is a rate of energy transfer. A reboiler duty of 2,465.4 kW does not mean 2,465.4 kW of electricity use. In practice, steam and various other heat sources can be used.
 
-재순환은 용매와 IPA를 반복 사용하게 해 주지만, 내부 유량이 늘면 반복적인 증발·응축 에너지도 늘 수 있다. 재순환을 무조건 늘리는 게 좋은 공정은 아니다. 실제 경제성은 스팀·냉각수 가격, 장치 효율, 열회수 가능성, 설비 비용을 포함해 평가해야 한다.
+Recycling lets us reuse the solvent and IPA, but higher internal flow rates can also mean more energy for repeated evaporation and condensation. More recycle does not always make a better process. Real economics have to include steam and cooling-water prices, equipment efficiency, heat-recovery potential, and capital cost.
 
-### 9.4. 세 번째 한계 — 3성분 LLE의 독립 실험 검증 부족
+### 9.4. Third limitation — no independent experimental validation of the ternary LLE
 
-Python과 DWSIM은 다른 프로그램이지만 같은 Wang NRTL 파라미터를 쓴다. 이 파라미터가 실제 비이상성을 잘못 표현한다면 두 프로그램이 똑같이 틀린 결과를 낼 수 있다. 일치는 구현 일관성을 보여 줄 뿐 실험과의 일치를 보장하지 않는다.
+Python and DWSIM are different programs, but they use the same Wang NRTL parameters. If those parameters misrepresent the real nonideality, both programs can give the same wrong result. Agreement shows consistent implementation; it does not guarantee agreement with experiment.
 
-향후 Choi et al. (2016)의 3성분 LLE 실험 자료를 쓸 수 있다. 예를 들어 303.15 K 실험 데이터와 비교하려면 Python에서도 303.15 K에서 LLE를 계산해야 한다. 비교 대상은 Binodal 위치, 수상·유기상 조성, Tie-line 방향, 성분별 분배 특성이다. 40°C 계산값을 온도가 다른 실험 자료와 그대로 비교하지 않는다.
+In future work, the ternary LLE data of Choi et al. (2016) could be used. For example, to compare with the 303.15 K data, the LLE must also be calculated at 303.15 K in Python. The things to compare are the position of the binodal, the compositions of the aqueous and organic phases, the direction of the tie-lines, and the distribution of each component. Do not compare the 40°C calculation directly with experimental data at a different temperature.
 
-### 9.5. 네 번째 한계 — 제품 규격과 실제 재사용 가능성
+### 9.5. Fourth limitation — product specifications and actual reusability
 
-| 최종 B1 성분 | 질량분율 | ppmw 환산 |
+| Component in final B1 | Mass fraction | In ppmw |
 |---|---|---|
 | IPA | 99.19 wt% | 991,900 |
 | Cyclohexane | 0.70 wt% | 7,000 |
 | Water | 0.11 wt% | 1,100 |
 
-물을 제거하려고 Cyclohexane을 썼지만 **Cyclohexane 자체가 제품의 새로운 불순물**이 되었다. 제3성분을 쓰는 분리공정에서는 분리 개선뿐 아니라 첨가한 물질의 제거·회수도 고려해야 한다.
+We used cyclohexane to remove water, but **cyclohexane itself has become a new impurity in the product**. In a separation process that uses a third component, removing and recovering the added substance has to be considered along with the improvement in separation.
 
-99.19 wt%는 팀 목표 99 wt%를 달성했다는 뜻이지 실제 반도체 세정용 IPA 규격을 만족했다는 뜻이 아니다. 실제 사용에는 용도별 수분, 금속, 유기물, 입자 규격과 추가 정제 필요성을 검토해야 한다.
+99.19 wt% means that the team target of 99 wt% was met, not that an actual IPA specification for semiconductor cleaning was met. For real use, the moisture, metal, organic, and particle specifications for each application and the need for further purification have to be reviewed.
 
-**예상 질문**
+**Likely questions**
 
-- **Q. 가장 먼저 개선할 부분은?**
-  B1 제품 유량이 회수율 상한을 만들고 B2가 주요 IPA 손실 지점이다. B1 유량과 회수탑 조건을 함께 바꾸고, 순도와 에너지 소비도 같이 확인해야 한다.
-- **Q. 에너지 소비가 일반 증류나 다른 방법보다 낮은가?**
-  직접 비교하지 않았으므로 단정할 수 없다. 이번 연구의 성과는 일반 증류의 공비 한계를 우회하는 분리 경로를 구성한 것이다.
-- **Q. 40°C가 최적 디캔터 온도인가?**
-  아니다. 40°C에서 액액분리가 가능함을 확인했을 뿐이다. 최적 온도는 온도별 상평형, 회수율, 냉각 비용 비교가 필요하다.
-- **Q. 이 공정을 실제 공장에 바로 설치할 수 있는가?**
-  이번 결과는 정상상태 시뮬레이션의 설계 사례이다. 실제 설치에는 실험 검증, 장치 크기 설계, 압력강하, 제어, 기동·정지, 안전, 제품 규격, 경제성 평가가 더 필요하다.
+- **Q. What should be improved first?**
+  The B1 product flow sets the upper limit on recovery, and B2 is the main IPA loss point. The B1 flow and the recovery-column conditions should be changed together, while also checking purity and energy use.
+- **Q. Is the energy use lower than that of ordinary distillation or other methods?**
+  We did not compare them directly, so we cannot say. The achievement of this study is building a separation path that bypasses the azeotropic limit of ordinary distillation.
+- **Q. Is 40°C the optimal decanter temperature?**
+  No. We only confirmed that liquid–liquid separation is possible at 40°C. Finding the optimal temperature requires comparing phase equilibrium, recovery, and cooling cost at different temperatures.
+- **Q. Could this process be installed in a real plant right away?**
+  These results are a design case from a steady-state simulation. Actual installation would further require experimental validation, equipment sizing, pressure drop, control, start-up and shutdown, safety, product specifications, and an economic evaluation.
 
-> **발표용 결론**: 목표 순도는 달성했지만 회수율은 약 79%였습니다. 특히 제품 유량의 제한과 회수탑의 IPA 손실이 영향을 주므로, 앞으로 제품 유량과 두 탑의 운전조건을 함께 최적화할 필요가 있습니다.
+> **Conclusion for the presentation**: We met the target purity, but recovery was about 79%. The limited product flow and the IPA lost in the recovery column are the main factors, so the product flow and the operating conditions of both columns need to be optimized together.
 
 ---
 
-## 10페이지 | 참고문헌: 어떤 연구에서 무엇을 가져왔는가?
+## Slide 10 | References: What Did We Take from Which Study?
 
-논문 제목·저자를 외우는 것보다 **문헌의 역할**을 이해해야 한다. 무엇을 문헌에서 가져왔고 무엇을 팀이 직접 계산했는지 구분한다.
+Understanding the **role of each reference** matters more than memorizing titles and authors. Distinguish what we took from the literature from what the team calculated.
 
 ### 10.1. Wang et al. (1998) — DOI: [10.1021/ie970855t](https://doi.org/10.1021/ie970855t)
 
-핵심 물성 파라미터의 출처. NRTL 상호작용 계수와 Antoine 계수로 활동도계수와 포화증기압을 계산했다.
+The source of the key property parameters. We used its NRTL interaction parameters and Antoine coefficients to calculate activity coefficients and saturation vapor pressures.
 
-| 성분쌍 | Bᵢⱼ (K) | Bⱼᵢ (K) | α |
+| Pair | Bᵢⱼ (K) | Bⱼᵢ (K) | α |
 |---|---|---|---|
 | IPA–Water | 185.4 | 777.3 | 0.500 |
 | IPA–Cyclohexane | 294.6 | 622.5 | 0.500 |
 | Cyclohexane–Water | 1629.0 | 2328.0 | 0.242 |
 
-연구보고서 이해용 설명서에 기록된 최종 Python 모델의 파라미터이다. 방향별 계수가 다르므로 모델의 성분 순서와 단위에 맞게 적용해야 한다.
+These are the parameters of the final Python model, as recorded in the guide written to explain our research report. The coefficients differ by direction, so they must be applied with the component order and units that the model uses.
 
-Wang 파라미터로 팀이 직접 계산한 것:
+What the team calculated with the Wang parameters:
 
-- IPA–Water x-y 선도 및 T-x-y 선도
-- 3성분 불균일 공비점
-- 3성분 VLLE 삼각조성도와 잔류곡선·증류 경계
-- 40°C LLE 조성 및 Lever Rule 분배 유량
-- 같은 계수를 적용한 DWSIM 공정 결과
+- IPA–Water x-y and T-x-y diagrams
+- The ternary heterogeneous azeotrope
+- The ternary VLLE diagram, residue curves, and distillation boundary
+- 40°C LLE compositions and lever-rule split flow rates
+- The DWSIM process results using the same coefficients
 
-즉 문헌 그림을 가져다 쓴 게 아니라, 문헌 물성 정보로 상평형과 공정 결과를 직접 계산했다.
+In other words, we did not reuse figures from the literature; we calculated the phase equilibrium and process results ourselves from literature property data.
 
 ### 10.2. De Guido et al. (2021) — DOI: [10.3390/en14175471](https://doi.org/10.3390/en14175471)
 
-상평형 분석과 공비증류 물질수지 해석 방법을 참고했다. 3성분 공비온도 비교값 64.09°C를 이 자료와 비교했고, 이상화된 물질수지 작도 방법도 활용했다.
+We referred to this paper for the phase-equilibrium analysis and the material-balance method for azeotropic distillation. We compared our ternary azeotropic temperature with its value of 64.09°C and also used its idealized material-balance construction.
 
-기존 Figure 6 계산에서 제품을 순수성분으로 가정하고 평형 조성과 물질수지를 연결해 기준 탑정 증기량 **226.11776 kmol/h**를 얻었다. 발표에서는 Figure 6 작도 과정을 빼고 이 유량을 설계 기준으로만 쓴다. 논문 숫자를 그대로 복사한 게 아니라 문헌 방법을 참고한 팀의 계산값이다.
+In our earlier Figure 6 calculation, we assumed pure products and combined the equilibrium compositions with the material balance to obtain a reference top vapor flow of **226.11776 kmol/h**. The presentation leaves out the Figure 6 construction and uses this flow only as a design basis. It is the team's own calculated value following the literature method, not a number copied from the paper.
 
 ### 10.3. Li et al. (2008) — DOI: [10.1021/je7003808](https://doi.org/10.1021/je7003808)
 
-IPA–Water 상압 기액평형 실험 비교에 썼다. PPT 3페이지의 녹색 실험점이다. Wang 파라미터를 Li 데이터에 맞춰 다시 피팅하지 않았고, 오차를 RMSE로 평가했다(기포점 온도 0.165 K, 기상 IPA 몰분율 0.01657).
+Used for the experimental comparison of atmospheric-pressure IPA–Water vapor–liquid equilibrium. These are the green experimental points on slide 3. We did not refit the Wang parameters to the Li data, and we evaluated the error as RMSE (0.165 K for bubble-point temperature, 0.01657 for vapor IPA mole fraction).
 
 ### 10.4. Choi et al. (2016) — DOI: [10.1021/acs.jced.5b00542](https://doi.org/10.1021/acs.jced.5b00542)
 
-IPA–Water–Cyclohexane 액액평형을 추가 검증할 수 있는 실험 자료. 최종 발표에서 이 자료로 LLE 실험 검증을 **완료했다고 주장하지 않는다**. 향후 같은 온도에서 계산값과 실험 Tie-line을 비교할 수 있다.
+Experimental data that could further validate the IPA–Water–Cyclohexane liquid–liquid equilibrium. In the final presentation we **do not claim that LLE validation against experiment was completed** with these data. In future work, calculated and experimental tie-lines could be compared at the same temperature.
 
-### 10.5. DWSIM — [공식 홈페이지](https://dwsim.org)
+### 10.5. DWSIM — [official website](https://dwsim.org)
 
-화학공정 시뮬레이터. 증류탑, 혼합기, 냉각기, 디캔터, 재순환을 연결해 정상상태 공정 결과를 계산하는 데 썼다.
+A chemical process simulator. We used it to connect the distillation columns, mixer, cooler, decanter, and recycles and calculate the steady-state process results.
 
-| 연구 도구 | 맡은 역할 |
+| Research tool | Role |
 |---|---|
-| 문헌 | 열역학 모델 파라미터, 실험 데이터, 공정 해석 방법 |
-| Python | 상평형, 공비점, 삼각조성도, 40°C LLE 및 분배 유량 계산 |
-| DWSIM | 각 장치와 전체 재순환 공정의 물질·에너지수지와 성능 계산 |
+| Literature | Thermodynamic model parameters, experimental data, process analysis methods |
+| Python | Phase equilibrium, azeotropes, ternary diagram, 40°C LLE, and split flow rates |
+| DWSIM | Material and energy balances and performance of each unit and the full process with recycles |
 
-> 참고: 문헌 활용 범위와 세부 수치는 기존 프로젝트 연구 기록을 바탕으로 정리했다. 이 문서를 쓰면서 논문 원문을 새로 전수 검토한 것은 아니다.
-
----
-
-## 11페이지 | 교수님 질의응답 종합 대비
-
-중요한 건 숫자를 다 외우는 게 아니라 **공비 원리 → 액액분리 → 재순환 → 물질수지 → 제품 성능**의 흐름을 이해하는 것이다.
-
-### 11.1. 열역학 및 분리 원리
-
-**Q1. Cyclohexane을 넣으면 왜 IPA와 물을 분리할 수 있는가?**
-Cyclohexane을 넣으면 3성분계의 분자 간 상호작용과 활동도계수가 바뀌어 63.87°C의 새로운 저비점 불균일 공비가 생긴다. 이 공비에 가까운 혼합물을 탑정으로 빼서 응축하면 서로 다른 두 액상으로 나뉜다. 각 액상을 다른 경로로 보내 이성분 증류로는 쓸 수 없던 분리 경로를 확보한다.
-
-**Q2. 공비점이 또 생겼는데 어떻게 기존 공비 한계를 넘는가?**
-공비 자체를 없애는 게 아니다. 균일 공비는 증발·응축만으로 조성이 바뀌지 않지만, 새 불균일 공비는 응축 후 두 액상으로 나뉘므로 액액분리라는 추가 조성 변화 경로를 쓸 수 있다.
-
-**Q3. 삼각조성도에서 어떤 정보를 얻었고 실제로 무엇을 계산했는가?**
-공비점, 두 액상 공존영역, Tie-line, 잔류곡선, 증류 경계를 계산했다. 특히 40°C에서 수상·유기상 조성을 Python으로 따로 계산하고 Lever Rule로 분배 비율과 유량을 구했다.
-
-**Q4. 활동도계수란 무엇이고 NRTL은 왜 쓰는가?**
-실제 액체 혼합물이 이상용액에서 얼마나 벗어나는지 반영하는 보정값이다. NRTL은 국소조성과 상호작용을 반영해 이 값을 계산한다. 이를 Antoine 포화증기압·평형 방정식과 결합해 기액평형과 액액평형을 계산했다.
-
-**Q5. 일반 증류에서는 IPA가 탑정으로 가는데 이번엔 왜 탑저에서 얻는가?**
-휘발성은 순수성분 비점만으로 정해지지 않는다. IPA–Water 원료는 이성분 공비점 아래에 있어서 IPA가 증기 쪽에 농축된다. Cyclohexane이 있는 이번 조건에서는 물과 용매가 들어 있는 저비점 공비에 가까운 증기가 탑정으로 빠지고, 탑저에 IPA가 풍부하게 남는다.
-
-### 11.2. 공정 및 재순환
-
-**Q6. 물이 많은 AO를 왜 그냥 버리지 않는가?**
-40°C AO에는 물 52.42 mol%, IPA 44.09 mol%가 있다. 버리면 IPA 손실이 크다. 수상의 IPA 약 38.73 kmol/h 중 약 28.11 kmol/h를 T-102 탑정 D2로 공정에 되돌린다.
-
-**Q7. OR과 D2 재순환의 목적은 어떻게 다른가?**
-OR은 Cyclohexane 84.95 mol%인 유기상으로, 엔트레이너 재사용이 주목적이다. D2는 IPA 62.11 mol%인 회수탑 탑정액으로, IPA를 다시 T-101에서 회수하도록 보내는 게 주목적이다.
-
-**Q8. Cyclohexane 보충량은 0.20인데 OR은 왜 138.27 kmol/h인가?**
-0.20은 외부에서 새로 넣는 용매량이고, 138.27은 내부를 도는 유기상 혼합물 전체의 양이다. 정상상태에서는 제품으로 빠지는 용매만 보충하면 된다. 초기 기동에 필요한 용매 보유량은 따로 고려해야 한다.
-
-**Q9. V1 탑정 유량이 왜 신선 원료보다 큰가?**
-두 재순환으로 돌아온 물질도 T-101 공급에 포함되기 때문이다. 혼합 원료 약 127.84 + OR 약 138.27이 들어가고 B1 40 + V1 226.12가 나온다. 물질수지를 만족한다.
-
-**Q10. 왜 8단, 40°C, 환류비 2.0인가?**
-최적설계보다 기준 조건에서 폐회로 공정 구현과 분리 성능 확인을 우선했다. 8단, 40°C, T-102 환류비 2.0은 정한 기준 조건이며 최적값이라고 주장하지 않는다.
-
-**Q11. V1 226.12 kmol/h는 어떻게 정했는가?**
-문헌 방법을 참고해 순수 제품을 가정한 이상화 물질수지 작도에서 얻은 기준 유량이다. 이후 최종 DWSIM 공정에 맞는 예비 수지와 운전조건으로 반영했다. 결과가 기준 유량과 일치하는 것 자체는 독립 예측 검증이 아니다.
-
-### 11.3. 결과 및 연구 검증
-
-**Q12. 순도 99.19 wt%와 회수율 78.87%는 어떻게 다른가?**
-순도는 제품 안의 IPA 비율, 회수율은 신선 원료의 IPA 중 최종 제품으로 얻은 비율이다. 원료 IPA 50.28 kmol/h 중 약 39.66 kmol/h를 제품으로 얻었으므로 회수율은 약 78.87%이다.
-
-**Q13. 재순환 전보다 회수율이 얼마나 늘었는가?**
-같은 조건의 무재순환 대조 공정을 계산하지 않았으므로 몇 % 늘었다고 주장할 수 없다. 최종 폐회로 회수율은 78.87%이다. T-102를 통해 내부로 돌아오는 IPA 약 28.11 kmol/h는 최종 제품 회수량과 다르다.
-
-**Q14. 회수율 95%를 원하면 환류비를 높이면 되는가?**
-B1이 40 kmol/h로 고정이라 완전히 순수한 IPA라도 회수율 최대값은 약 79.55%이다. B1 유량을 늘리고 두 탑의 운전조건을 함께 조정해야 한다. 95%가 가능한지는 추가 시뮬레이션으로 확인해야 한다.
-
-**Q15. Python과 DWSIM의 일치가 실험 검증인가?**
-아니다. 같은 Wang NRTL과 입력조건을 썼으므로 구현 일관성을 확인한 것이다. 실제 액액평형 검증은 같은 온도의 실험 데이터와 비교해야 한다.
-
-**Q16. 재순환이 수렴했으니 공정이 안정적이라고 말할 수 있는가?**
-정상상태 수치해가 수렴했다는 뜻이지 운전 안정성을 입증한 게 아니다. 여러 초기 추정값에서 해가 재현되는지, 외란에 대한 제어·안정성은 별도 분석이 필요하다.
-
-**Q17. 우리 팀이 직접 한 것은 무엇인가?**
-문헌 파라미터로 Python에서 이성분 VLE, 3성분 불균일 공비점, VLLE 삼각조성도를 계산했다. 40°C 액액평형과 Lever Rule 분배도 따로 계산했다. DWSIM에서는 두 증류탑, 디캔터, 두 재순환을 연결해 순도·회수율·물질수지·열부하를 평가했다.
-
-**Q18. 99.19 wt% IPA를 실제 반도체 공정에 바로 쓸 수 있는가?**
-팀 목표 99 wt%는 만족하지만 반도체 세정제 규격을 인증한 것은 아니다. Cyclohexane 약 0.70 wt%, 물 약 0.11 wt%가 남아 있어서 용도별 규격 검토와 추가 정제가 필요할 수 있다.
+> Note: How each reference was used and the detailed figures were compiled from our existing project records. The original papers were not fully re-reviewed while writing this document.
 
 ---
 
-## 12페이지 | 최종 결론 및 발표 마무리
+## Slide 11 | Preparing for the Professor's Questions
 
-### 12.1. 연구 전체를 네 문장으로
+What matters is not memorizing every number but understanding the flow of **azeotrope principle → liquid–liquid separation → recycle → material balance → product performance**.
 
-1. IPA와 물은 79.93°C에서 최소비점 공비를 만들어서, 현재 원료 조건에서는 일반 이성분 증류로 고순도 IPA를 얻기 어렵다.
-2. Cyclohexane을 넣으면 63.87°C의 새로운 저비점 불균일 공비를 쓸 수 있고, 응축액을 서로 다른 두 액상으로 나눌 수 있다.
-3. 40°C LLE와 Lever Rule로 디캔터의 상 분배를 계산하고, 두 증류탑과 두 재순환을 포함한 정상상태 회수공정을 DWSIM으로 구성했다.
-4. 최종 IPA 순도 99.19 wt%, 회수율 78.87%를 얻었고, B2의 IPA 손실과 제품 유량 제약 때문에 회수율 개선이 필요함을 확인했다.
+### 11.1. Thermodynamics and separation principles
 
-### 12.2. 마지막 발표 멘트
+**Q1. Why does adding cyclohexane make it possible to separate IPA and water?**
+Adding cyclohexane changes the intermolecular interactions and activity coefficients of the ternary system, creating a new low-boiling heterogeneous azeotrope at 63.87°C. When a mixture close to this azeotrope is taken off the top and condensed, it splits into two different liquid phases. Sending each phase along a different path opens a separation route that binary distillation could not use.
 
-> 저희는 IPA와 물의 공비 현상 때문에 일반 증류에 한계가 있다는 점에서 연구를 시작했습니다.
-> 이를 해결하기 위해 Cyclohexane을 넣은 3성분계의 상평형을 직접 계산했고, 새로운 저비점 불균일 공비점과 액액분리 특성을 확인했습니다.
-> 또 40°C 액액평형과 물질수지 계산으로 디캔터의 분리 특성을 분석하고, 두 개의 증류탑과 두 개의 재순환을 포함한 회수공정을 DWSIM으로 구성했습니다.
-> 최종적으로 IPA 제품 순도 99.19 wt%, 회수율 78.87%를 얻었습니다. 목표 순도는 달성했지만 IPA 일부가 물 쪽 제품으로 손실되는 한계를 확인했으므로, 앞으로 제품 유량과 운전조건을 함께 최적화할 필요가 있습니다.
-> 이상으로 발표를 마치겠습니다. 감사합니다.
+**Q2. Another azeotrope has formed, so how do you get past the original azeotropic limit?**
+We do not remove the azeotrope itself. A homogeneous azeotrope does not change composition through evaporation and condensation alone, but the new heterogeneous azeotrope splits into two liquid phases after condensing, so liquid–liquid separation provides an additional way to change the composition.
+
+**Q3. What information did you get from the ternary diagram, and what did you actually calculate?**
+We calculated the azeotropes, two-liquid region, tie-lines, residue curves, and distillation boundary. In particular, we calculated the aqueous and organic compositions at 40°C separately in Python and used the lever rule to obtain the split and flow rates.
+
+**Q4. What is an activity coefficient, and why use NRTL?**
+It is a correction that reflects how far a real liquid mixture departs from an ideal solution. NRTL calculates it by accounting for local composition and interactions. We combined it with Antoine saturation vapor pressures and the equilibrium equations to calculate vapor–liquid and liquid–liquid equilibrium.
+
+**Q5. In ordinary distillation IPA goes to the top, so why is it obtained at the bottom here?**
+Volatility is not determined by pure-component boiling points alone. The IPA–Water feed is below the binary azeotrope, so IPA concentrates in the vapor. At our conditions with cyclohexane, a vapor close to a low-boiling azeotrope containing water and solvent leaves at the top, and an IPA-rich mixture remains at the bottom.
+
+### 11.2. Process and recycle
+
+**Q6. Why not simply discard the water-rich AO?**
+AO at 40°C contains 52.42 mol% water and 44.09 mol% IPA. Discarding it would lose a lot of IPA. Of the roughly 38.73 kmol/h of IPA in the aqueous phase, about 28.11 kmol/h is returned to the process in the T-102 distillate D2.
+
+**Q7. How do the purposes of the OR and D2 recycles differ?**
+OR is an organic phase with 84.95 mol% cyclohexane, and its main purpose is to reuse the entrainer. D2 is the recovery-column distillate with 62.11 mol% IPA, and its main purpose is to send IPA back so that T-101 can recover it.
+
+**Q8. If the cyclohexane make-up is 0.20, why is OR 138.27 kmol/h?**
+0.20 is the amount of solvent newly added from outside, and 138.27 is the total amount of organic mixture circulating internally. At steady state, only the solvent that leaves in the product has to be replaced. The solvent inventory needed for initial start-up has to be considered separately.
+
+**Q9. Why is the top flow V1 larger than the fresh feed?**
+Because the feed to T-101 also includes the material returned by the two recycles. About 127.84 of mixed feed + about 138.27 of OR goes in, and B1 40 + V1 226.12 comes out. The material balance is satisfied.
+
+**Q10. Why 8 stages, 40°C, and a reflux ratio of 2.0?**
+We gave priority to building the closed-loop process and checking its separation performance at reference conditions over optimal design. 8 stages, 40°C, and a T-102 reflux ratio of 2.0 are chosen reference conditions, and we do not claim they are optimal.
+
+**Q11. How was V1 = 226.12 kmol/h determined?**
+It is a reference flow obtained from an idealized material-balance construction that assumes pure products, following a literature method. We then built it into the preliminary balance and operating conditions for the final DWSIM process. The fact that the result matches the reference flow is not in itself an independent validation of a prediction.
+
+### 11.3. Results and validation
+
+**Q12. How do the purity of 99.19 wt% and the recovery of 78.87% differ?**
+Purity is the fraction of the product that is IPA, and recovery is the fraction of the IPA in the fresh feed that ends up in the final product. About 39.66 kmol/h of the 50.28 kmol/h of IPA in the feed was obtained as product, so the recovery is about 78.87%.
+
+**Q13. How much did recovery increase compared with no recycle?**
+We did not simulate a no-recycle case at the same conditions, so we cannot claim any percentage increase. The final closed-loop recovery is 78.87%. The roughly 28.11 kmol/h of IPA that returns internally via T-102 is different from the amount recovered in the final product.
+
+**Q14. If you want 95% recovery, can you just raise the reflux ratio?**
+B1 is fixed at 40 kmol/h, so even completely pure IPA gives a maximum recovery of about 79.55%. The B1 flow has to be increased and the operating conditions of both columns adjusted together. Whether 95% is possible has to be confirmed by further simulation.
+
+**Q15. Is the agreement between Python and DWSIM an experimental validation?**
+No. Both used the same Wang NRTL and input conditions, so it confirms consistent implementation. Real validation of the liquid–liquid equilibrium requires comparison with experimental data at the same temperature.
+
+**Q16. The recycle converged, so can you say the process is stable?**
+It means the steady-state numerical solution converged; it does not prove operational stability. Whether the solution is reproduced from different initial guesses, and control and stability against disturbances, need separate analysis.
+
+**Q17. What did your team do itself?**
+We used literature parameters in Python to calculate the binary VLE, the ternary heterogeneous azeotrope, and the ternary VLLE diagram. We also calculated the 40°C liquid–liquid equilibrium and lever-rule split separately. In DWSIM we connected two distillation columns, a decanter, and two recycles and evaluated purity, recovery, material balance, and heat duty.
+
+**Q18. Can 99.19 wt% IPA be used directly in an actual semiconductor process?**
+It meets the team target of 99 wt%, but it has not been certified against a semiconductor cleaning specification. About 0.70 wt% cyclohexane and about 0.11 wt% water remain, so a review of the specification for each application and further purification may be needed.
 
 ---
 
-## 부록 A | 발표 전 꼭 기억해야 하는 수치
+## Slide 12 | Final Conclusion and Closing
 
-| 항목 | 값 | 기억해야 하는 이유 |
+### 12.1. The whole study in four sentences
+
+1. IPA and water form a minimum-boiling azeotrope at 79.93°C, so high-purity IPA is hard to obtain by ordinary binary distillation at the current feed conditions.
+2. Adding cyclohexane makes a new low-boiling heterogeneous azeotrope at 63.87°C available, and its condensate can be split into two different liquid phases.
+3. We calculated the phase split in the decanter with the 40°C LLE and lever rule, and built a steady-state recovery process in DWSIM with two distillation columns and two recycles.
+4. We obtained a final IPA purity of 99.19 wt% and a recovery of 78.87%, and confirmed that recovery needs to be improved because of the IPA lost in B2 and the product-flow constraint.
+
+### 12.2. Closing remarks
+
+> Our study started from the fact that ordinary distillation is limited by the azeotrope between IPA and water.
+> To address this, we calculated the phase equilibrium of the ternary system with added cyclohexane ourselves and identified a new low-boiling heterogeneous azeotrope and its liquid–liquid separation behavior.
+> We also analyzed the separation in the decanter through 40°C liquid–liquid equilibrium and material-balance calculations, and built a recovery process in DWSIM with two distillation columns and two recycles.
+> In the end, we obtained an IPA product purity of 99.19 wt% and a recovery of 78.87%. We met the target purity, but we also found that some IPA is lost in the water-side product, so the product flow and operating conditions need to be optimized together in future work.
+> This concludes our presentation. Thank you.
+
+---
+
+## Appendix A | Numbers to Remember Before the Presentation
+
+| Item | Value | Why it matters |
 |---|---|---|
-| 이성분 공비온도 | 79.93°C | 일반 이성분 증류의 한계 |
-| 이성분 공비 IPA 조성 | 0.69109 | 기액 조성이 같아지는 위치 |
-| 3성분 공비온도 | 63.87°C | 저비점 불균일 공비 |
-| DWSIM T-101 탑정 온도 | 약 64.12°C | 이론 공비점에 근접 |
-| 디캔터 온도 | 40°C | 실제 시뮬레이션 LLE 조건 |
-| AO의 IPA 조성 | 44.09 mol% | 회수탑이 필요한 이유 |
-| OR의 Cyclohexane 조성 | 84.95 mol% | 용매 재순환의 근거 |
-| AO / OR 분배 비율 | 38.85% / 61.15% | Lever Rule 결과 |
-| 신선 원료 FF | 82.38 kmol/h | 전체 물질수지의 기준 |
-| 용매 보충 | 0.20 kmol/h | 외부 용매 손실 보충 |
-| V1 탑정 증기 | 226.12 kmol/h | 이상화 수지에서 산정한 기준 유량 |
-| AO / OR | 87.84 / 138.27 kmol/h | 디캔터의 두 출구 |
-| D2 재순환 | 45.26 kmol/h | IPA 추가 회수 경로 |
-| B1 / B2 | 40.00 / 42.58 kmol/h | 외부 최종 배출 유량 |
-| 제품 순도 | 99.19 wt% | 목표 달성 |
-| IPA 회수율 | 78.87% | 전체 공정 성능 |
-| B2 IPA 손실 | 약 10.62 kmol/h | 개선 대상 |
-| 회수율 상한 (B1 고정) | 약 79.55% | 설계조건에 따른 제약 |
-| 최대 성분수지 잔차 | 약 0.00017 kmol/h | 수치적 물질수지 일관성 |
+| Binary azeotropic temperature | 79.93°C | Limit of ordinary binary distillation |
+| IPA composition at the binary azeotrope | 0.69109 | Where the vapor and liquid compositions become equal |
+| Ternary azeotropic temperature | 63.87°C | Low-boiling heterogeneous azeotrope |
+| DWSIM T-101 top temperature | about 64.12°C | Close to the theoretical azeotrope |
+| Decanter temperature | 40°C | LLE condition in the actual simulation |
+| IPA composition of AO | 44.09 mol% | Why a recovery column is needed |
+| Cyclohexane composition of OR | 84.95 mol% | Basis for the solvent recycle |
+| AO / OR split | 38.85% / 61.15% | Lever-rule result |
+| Fresh feed FF | 82.38 kmol/h | Basis of the overall material balance |
+| Solvent make-up | 0.20 kmol/h | Replaces solvent lost to the outside |
+| V1 top vapor | 226.12 kmol/h | Reference flow from the idealized balance |
+| AO / OR | 87.84 / 138.27 kmol/h | The two decanter outlets |
+| D2 recycle | 45.26 kmol/h | Path for further IPA recovery |
+| B1 / B2 | 40.00 / 42.58 kmol/h | Final external discharge flows |
+| Product purity | 99.19 wt% | Target met |
+| IPA recovery | 78.87% | Overall process performance |
+| IPA lost in B2 | about 10.62 kmol/h | Target for improvement |
+| Upper limit on recovery (B1 fixed) | about 79.55% | Constraint from the design conditions |
+| Largest component-balance residual | about 0.00017 kmol/h | Numerical consistency of the material balance |
 
-## 부록 B | 발표에서 피해야 하는 표현
+## Appendix B | Wording to Avoid in the Presentation
 
-| 부정확하거나 과장된 표현 | 대신 쓸 표현 |
+| Inaccurate or exaggerated wording | Say this instead |
 |---|---|
-| 물과 Cyclohexane이 서로 밀어내서 무조건 끓는점이 낮아진다 | 상대적으로 불리한 분자 간 상호작용으로 비이상성이 나타나고, 평형 계산에서 저비점 공비가 확인되었다 |
-| 가장 비점이 낮은 물질만 무조건 탑정에 올라간다 | 각 단의 기액평형과 운전조건에 따라 저비점 공비에 가까운 탑정 증기를 얻는다 |
-| 공비점을 없앴다 | 새로운 불균일 공비와 액액분리로 기존 이성분 증류의 한계를 우회했다 |
-| 디캔터 수상을 버린다 | 수상에도 IPA가 많으므로 T-102에서 추가 회수한다 |
-| Figure 3 전체가 40°C 상평형도이다 | 등압 VLLE 선도 위에 별도의 40°C LLE 결과를 겹쳐 표시했다 |
-| Python과 DWSIM이 일치하므로 실험 검증이 끝났다 | 같은 물성 모델의 계산 구현 일관성을 확인했다 |
-| 8단과 40°C가 최적이다 | 기준 운전조건으로 채택했다 |
-| Figure 6의 모든 유량을 그대로 적용했다 | 기존 이상화 계산의 V1을 기준으로 삼고 다른 유량과 조성은 다시 계산했다 |
-| 재순환이 회수율을 몇 % 높였다 | 최종 폐회로 회수율을 계산했고, 대조 공정과의 증가량 비교는 하지 않았다 |
-| 수렴했으므로 실제 공정이 안정하다 | 정상상태 수치해와 물질수지가 수렴했다 |
-| 반도체급 IPA 제조에 성공했다 | 팀의 제품 순도 목표 99 wt%를 달성했다 |
-| (T-101) OR이 환류비 역할을 한다 | T-101은 환류비를 따로 지정하지 않았고, 상단으로 돌아오는 유기상 양은 40°C 액액평형 계산으로 정해진다 |
+| Water and cyclohexane repel each other, so the boiling point always drops | Relatively unfavorable intermolecular interactions cause nonideality, and the equilibrium calculation confirmed a low-boiling azeotrope |
+| Only the lowest-boiling substance goes to the top | Depending on the vapor–liquid equilibrium on each stage and the operating conditions, we obtain a top vapor close to a low-boiling azeotrope |
+| We removed the azeotrope | We bypassed the limit of the original binary distillation with a new heterogeneous azeotrope and liquid–liquid separation |
+| We discard the aqueous phase from the decanter | The aqueous phase also contains a lot of IPA, so we recover more of it in T-102 |
+| All of Figure 3 is a 40°C phase diagram | A separate 40°C LLE result is overlaid on the isobaric VLLE diagram |
+| Python and DWSIM agree, so experimental validation is complete | We confirmed consistent implementation of the same property model |
+| 8 stages and 40°C are optimal | We adopted them as reference operating conditions |
+| We applied all the flow rates from Figure 6 as they were | We took V1 from the earlier idealized calculation as the basis and recalculated the other flow rates and compositions |
+| Recycling raised the recovery by some percentage | We calculated the final closed-loop recovery and did not compare the increase against a no-recycle case |
+| It converged, so the real process is stable | The steady-state numerical solution and material balance converged |
+| We succeeded in producing semiconductor-grade IPA | We met the team's product purity target of 99 wt% |
+| (T-101) OR acts as the reflux ratio | No separate reflux ratio is specified for T-101; the amount of organic phase returned to the top is set by the 40°C liquid–liquid equilibrium calculation |
 
 ---
 
-**공부 순서**: 3페이지 공비점 → 5페이지 불균일 공비와 Tie-line → 6페이지 물질 이동과 재순환 → 7페이지 순도·회수율 → 8~9페이지 검증과 한계. 이 순서로 원리를 이해한 뒤 11페이지 예상 질문에 직접 답해 보자.
+**Study order**: slide 3, azeotrope → slide 5, heterogeneous azeotrope and tie-lines → slide 6, material flow and recycle → slide 7, purity and recovery → slides 8–9, validation and limitations. Once you understand the principles in this order, try answering the likely questions on slide 11 yourself.
