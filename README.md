@@ -1,4 +1,4 @@
-> **This repository has been archived.** The latest version (in Korean) is at [separation-process-review/project-ipa-water-cyclohexane](https://github.com/JehyeonRyu/separation-process-review/tree/main/project-ipa-water-cyclohexane).
+> **This repository has been archived.** The latest version is at [separation-process-review/project-ipa-water-cyclohexane](https://github.com/JehyeonRyu/separation-process-review/tree/main/project-ipa-water-cyclohexane).
 
 # IPA–Water–Cyclohexane Heterogeneous Azeotropic Distillation | Presenter's Study Notes
 
